@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Owner Studio &mdash; Sang e Noor</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="public/favicon.png" type="image/png">
+  <link rel="stylesheet" href="public/css/fonts.css">
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      padding: 32px 20px; font-family: 'Jost', 'Segoe UI', Arial, sans-serif; color: #1d1712;
+      background: radial-gradient(700px 480px at 82% 12%, rgba(216, 185, 141, 0.42), transparent 64%), linear-gradient(135deg, #f9f4eb 0%, #efe5d6 100%);
+    }
+    main { width: min(600px, 100%); text-align: center; }
+    .mark { width: 72px; height: 72px; margin: 0 auto 22px; display: block; border-radius: 18px; object-fit: cover; object-position: center; background: #080808; box-shadow: 0 12px 28px rgba(29, 23, 18, 0.2); }
+    .eyebrow { margin: 0 0 14px; color: #8e6537; font-size: 0.68rem; font-weight: 500; letter-spacing: 0.26em; text-transform: uppercase; }
+    h1 { margin: 0 0 16px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(2.6rem, 9vw, 4.2rem); font-weight: 500; line-height: 1; letter-spacing: -0.01em; }
+    h1 em { color: #8e6537; font-style: italic; }
+    p { max-width: 490px; margin: 0 auto 16px; color: #78695b; font-size: 0.96rem; line-height: 1.8; }
+    code { padding: 2px 6px; border-radius: 6px; background: rgba(29, 23, 18, 0.07); color: #1d1712; font-size: 0.86em; }
+    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
+    a { display: inline-flex; align-items: center; gap: 8px; padding: 14px 26px; border-radius: 999px; text-decoration: none; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; transition: transform 0.25s, background 0.25s, color 0.25s, border-color 0.25s; }
+    a.primary { background: #1d1712; color: #fcf9f4; border: 1px solid #1d1712; }
+    a.primary:hover { background: #8e6537; border-color: #8e6537; transform: translateY(-2px); }
+    a.secondary { border: 1px solid rgba(29, 23, 18, 0.26); color: #1d1712; }
+    a.secondary:hover { background: #1d1712; color: #fcf9f4; transform: translateY(-2px); }
+  </style>
+</head>
+<body>
+  <main>
+    <img class="mark" src="public/images/brand/logo.png" alt="" width="713" height="619">
+    <p class="eyebrow">Owner Studio &middot; Local access</p>
+    <h1>Owner Studio lives<br><em>on your computer.</em></h1>
+    <p>This public showcase is hosted on GitHub Pages, which can only serve the storefront. Adding pieces, uploading photos, reading client messages and changing settings need the private local studio server.</p>
+    <p>On the studio computer, open <code>start.bat</code>, then visit <code>http://sangenoor4173/admin</code>.</p>
+    <div class="actions">
+      <a class="primary" href="./">Back to the Boutique</a>
+      <a class="secondary" href="./#contact">Contact the Studio</a>
+    </div>
+  </main>
+</body>
+</html>

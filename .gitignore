@@ -1,0 +1,16 @@
+# Runtime data (catalog, auth, secret) — back these up, keep them private
+data/
+!data/.gitkeep
+
+# Uploaded images are user content (raw uploads may include private cr-* photos)
+public/uploads/*
+!public/uploads/.gitkeep
+
+# Local GitHub Pages build output (root Pages files and root uploads/ are committed)
+dist/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.log
+node_modules/

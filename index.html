@@ -1,0 +1,950 @@
+<!doctype html>
+<html lang="en" data-zn-mode="static" data-zn-asset-base="public/images/" data-zn-upload-base="uploads/">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sang e Noor — Fine Jewellery</title>
+  <meta name="description" content="Sang e Noor — quietly luxurious, handcrafted fine jewellery. Explore bridal sets, necklaces, earrings, rings and bracelets, or book a private viewing.">
+  <meta name="theme-color" content="#143a32">
+  <link rel="icon" href="public/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="public/apple-touch-icon.png">
+  <link rel="preload" href="public/images/editorial/hero.jpg" as="image">
+  <link rel="stylesheet" href="public/css/fonts.css">
+  <link rel="stylesheet" href="public/css/styles.css">
+  <script src="catalog.js" defer></script>
+  <script src="public/js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="announcement" id="announcementBar">
+    <div class="container announcement-inner">
+      <span class="announcement-spark" aria-hidden="true">✦</span>
+      <p id="announcementText">Complimentary insured delivery on orders above PKR 25,000 &nbsp;·&nbsp; Handcrafted in Lahore</p>
+      <span class="announcement-spark" aria-hidden="true">✦</span>
+    </div>
+  </div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+      </button>
+
+      <a href="#top" class="brand" aria-label="Sang e Noor — home">
+        <img class="brand-mark" src="public/images/brand/logo.png" alt="" width="713" height="619">
+        <span class="brand-text">
+          <span class="brand-name" data-brand>Sang e Noor</span>
+          <span class="brand-tag" data-tagline>Fine Jewellery</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary">
+        <a href="#collections">Collections</a>
+        <a href="#shop">The Collection</a>
+        <a href="#bridal">Bridal</a>
+        <a href="#custom-piece">Custom Piece</a>
+        <a href="#story">Our Story</a>
+        <a href="#contact">Contact</a>
+        <a href="#reviews">Reviews</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn header-view-btn" id="mobileViewBtn" type="button" aria-haspopup="dialog" aria-controls="mobilePreview" aria-label="Open mobile view" title="Mobile view">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.8" width="10" height="18.4" rx="2.6"/><path d="M10.8 18.2h2.4"/></svg>
+        </button>
+        <button class="icon-btn" id="searchJump" type="button" aria-label="Search jewellery">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.2 4.2"/></svg>
+        </button>
+        <button class="icon-btn picks-trigger" id="openPicks" type="button" aria-label="Open my picks">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3S4.5 15.9 4.5 9.9a4.2 4.2 0 0 1 7.5-2.6 4.2 4.2 0 0 1 7.5 2.6c0 6-7.5 10.4-7.5 10.4Z"/></svg>
+          <span class="picks-count" id="picksCount" aria-live="polite">0</span>
+        </button>
+        <a class="btn btn-outline btn-small header-cta" href="#contact">Book a Viewing</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile menu -->
+  <aside class="side-drawer mobile-drawer" id="mobileMenu" aria-hidden="true" aria-label="Menu" hidden>
+    <div class="drawer-head">
+      <div>
+        <p class="eyebrow">Menu</p>
+        <h2 class="drawer-title">Explore</h2>
+      </div>
+      <button class="icon-btn drawer-close" id="closeMenu" type="button" aria-label="Close menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <nav class="mobile-nav" aria-label="Mobile">
+      <a href="#collections" data-menu-link><span>01</span>Collections</a>
+      <a href="#shop" data-menu-link><span>02</span>The Collection</a>
+      <a href="#bridal" data-menu-link><span>03</span>The Bridal Edit</a>
+      <a href="#custom-piece" data-menu-link><span>04</span>Custom Piece</a>
+      <a href="#story" data-menu-link><span>05</span>Our Story</a>
+      <a href="#reviews" data-menu-link><span>06</span>Client Reviews</a>
+      <a href="#contact" data-menu-link><span>07</span>Contact</a>
+    </nav>
+    <div class="mobile-drawer-foot">
+      <p>Need help choosing a piece or a gift? Our studio is happy to guide you.</p>
+      <a class="btn btn-dark btn-block" href="#contact" data-menu-link>Book a Private Viewing</a>
+    </div>
+  </aside>
+
+  <div class="overlay" id="overlay" hidden></div>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow reveal" data-reveal><span class="eyebrow-line"></span><span data-hero-eyebrow>The Bridal Edit · 2026</span></p>
+          <h1 class="hero-title" data-reveal>
+            <span data-hero-title>Heirlooms,</span><br>
+            <em data-hero-italic>reimagined for now.</em>
+          </h1>
+          <p class="hero-text" data-hero-text data-reveal>Quietly luxurious jewellery, handcrafted for the moments you will remember — from everyday rituals to the walk down the aisle.</p>
+          <div class="hero-actions" data-reveal>
+            <a href="#shop" class="btn btn-dark">
+              Explore the Collection
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-5.5-5.5L19 12l-5.5 5.5"/></svg>
+            </a>
+            <a href="#contact" class="btn btn-text">Book a private viewing</a>
+          </div>
+          <ul class="hero-notes" data-reveal aria-label="Our promises">
+            <li><span class="note-spark" aria-hidden="true">✦</span> Hand-finished</li>
+            <li><span class="note-spark" aria-hidden="true">✦</span> Small-batch craft</li>
+            <li><span class="note-spark" aria-hidden="true">✦</span> Made in Pakistan</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual" data-reveal>
+          <div class="hero-arch-wrap">
+            <span class="hero-arch-line" aria-hidden="true"></span>
+            <div class="hero-arch">
+              <img id="heroImage" src="public/images/editorial/hero.jpg" alt="Model wearing delicate layered gold necklaces" width="1100" height="1350" fetchpriority="high">
+            </div>
+          </div>
+          <span class="hero-pill"><span class="pulse-dot" aria-hidden="true"></span> New Season · 2026</span>
+          <button class="hero-float-card" id="heroFloatCard" type="button" aria-label="View editor's pick">
+            <span class="hero-float-media">
+              <img id="heroFloatImg" src="public/images/products/meher-layered-necklace.jpg" alt="" width="76" height="92" loading="lazy">
+            </span>
+            <span class="hero-float-info">
+              <span class="hero-float-tag">Editor's Pick</span>
+              <span class="hero-float-name" id="heroFloatName">Meher Layered Necklace</span>
+              <span class="hero-float-price" id="heroFloatPrice">PKR 18,500</span>
+            </span>
+            <span class="hero-float-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h14m-5.5-5.5L19 12l-5.5 5.5"/></svg>
+            </span>
+          </button>
+          <svg class="hero-sparkle" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2c2.2 13 6.8 17.6 20 20-13.2 2.4-17.8 7-20 20-2.2-13-6.8-17.6-20-20 13.2-2.4 17.8-7 20-20Z" fill="currentColor"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRUST STRIP -->
+    <section class="trust-strip" aria-label="Why choose Sang e Noor">
+      <div class="container trust-grid">
+        <div class="trust-item" data-reveal>
+          <span class="trust-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3.2 4.6 7.4v4.8c0 4.1 3 7 7.4 8.6 4.4-1.6 7.4-4.5 7.4-8.6V7.4L12 3.2Z"/><path d="m9 12 2.1 2.1L15.2 10"/></svg>
+          </span>
+          <div>
+            <h3>Carefully Sourced</h3>
+            <p>925 silver, 18K gold plating &amp; hand-picked stones</p>
+          </div>
+        </div>
+        <div class="trust-item" data-reveal>
+          <span class="trust-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 19c1.2-4.6 3.4-7.7 7-9.2M12 19c1-3 2.7-5 5.2-6.2"/><path d="M12 3.5c.8 4.8 2.8 7.3 7 8.6-4.2 1.2-6.2 3.5-7 8.4-0.8-4.9-2.8-7.2-7-8.4 4.2-1.3 6.2-3.8 7-8.6Z"/></svg>
+          </span>
+          <div>
+            <h3>Hand-Finished</h3>
+            <p>Polished, set and checked by hand</p>
+          </div>
+        </div>
+        <div class="trust-item" data-reveal>
+          <span class="trust-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="m12 3 2.6 5.6 6.2.7-4.6 4.2 1.2 6.1L12 16.7l-5.4 2.9 1.2-6.1L3.2 9.3l6.2-.7L12 3Z"/></svg>
+          </span>
+          <div>
+            <h3>Small-Batch Craft</h3>
+            <p>Made in limited runs, never mass-produced</p>
+          </div>
+        </div>
+        <div class="trust-item" data-reveal>
+          <span class="trust-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M3.5 7.5h10v9h-10zM13.5 10.5h4l3 3v3h-7z"/><circle cx="7.3" cy="17.7" r="1.7"/><circle cx="17" cy="17.7" r="1.7"/></svg>
+          </span>
+          <div>
+            <h3>Insured Delivery</h3>
+            <p>Gift-ready packaging, safely across Pakistan</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHOP BY CATEGORY -->
+    <section class="section categories" id="collections">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span>Shop by Mood</p>
+            <h2 class="section-title">Find your <em>forever piece.</em></h2>
+          </div>
+          <p class="section-desc">From heirloom bridal sets to the delicate everyday chain you never take off — explore the edit, one chapter at a time.</p>
+        </div>
+        <div class="category-grid" id="categoryGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- SHOP -->
+    <section class="section shop" id="shop">
+      <div class="container">
+        <div class="section-head shop-head" data-reveal>
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span>The Collection</p>
+            <h2 class="section-title">Pieces to be kept, <em>not just worn.</em></h2>
+          </div>
+          <p class="section-desc">Every piece is made in small batches and finished by hand. Choose your favourite, then enquire — we will guide you through sizing, gifting and delivery.</p>
+        </div>
+
+        <div class="shop-toolbar" data-reveal>
+          <div class="filter-chips" id="filterChips" role="group" aria-label="Filter by category"></div>
+          <div class="shop-tools">
+            <label class="search-box" for="searchInput">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.2 4.2"/></svg>
+              <input id="searchInput" type="search" placeholder="Search necklaces, rings…" autocomplete="off" aria-label="Search the collection">
+              <button class="search-clear" id="searchClear" type="button" aria-label="Clear search" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg>
+              </button>
+            </label>
+            <label class="sort-box" for="sortSelect">
+              <span class="sr-only">Sort pieces</span>
+              <select id="sortSelect" aria-label="Sort pieces">
+                <option value="curated">Curated edit</option>
+                <option value="newest">Newest first</option>
+                <option value="price-asc">Price: low to high</option>
+                <option value="price-desc">Price: high to low</option>
+              </select>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+            </label>
+          </div>
+        </div>
+
+        <div class="product-grid" id="productGrid" aria-live="polite"></div>
+
+        <div class="empty-state" id="shopEmpty" hidden>
+          <span class="empty-spark" aria-hidden="true">✦</span>
+          <h3>No pieces match that search</h3>
+          <p>Try a different word or browse the full collection — your next favourite is waiting.</p>
+          <button class="btn btn-dark" id="resetFilters" type="button">Show all pieces</button>
+        </div>
+
+        <div class="shop-foot">
+          <p id="resultCount" aria-live="polite">Showing all pieces</p>
+          <button class="btn btn-text" id="clearFilters" type="button" hidden>Clear filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- BRIDAL EDIT -->
+    <section class="bridal" id="bridal">
+      <span class="bridal-orb bridal-orb-1" aria-hidden="true"></span>
+      <span class="bridal-orb bridal-orb-2" aria-hidden="true"></span>
+      <div class="container bridal-grid">
+        <div class="bridal-visual" data-reveal>
+          <div class="bridal-frame">
+            <img id="bridalImage" src="public/images/editorial/bridal.jpg" alt="Model wearing a traditional gold necklace set" width="1000" height="1250" loading="lazy">
+          </div>
+          <div class="bridal-caption">
+            <span>The Bridal Edit</span>
+            <strong>Vol. 04</strong>
+          </div>
+        </div>
+        <div class="bridal-copy" data-reveal>
+          <p class="eyebrow eyebrow-light"><span class="eyebrow-line"></span>For the Big Day</p>
+          <h2>For the day you say <em>yes.</em></h2>
+          <p class="bridal-lead">From the quiet elegance of a nikkah morning to the joyful chaos of a shaadi night — our bridal edits are made to feel like they were always yours.</p>
+          <ul class="bridal-points">
+            <li><span aria-hidden="true">✦</span> Private one-on-one styling consultation</li>
+            <li><span aria-hidden="true">✦</span> Custom sizing &amp; stone preferences on request</li>
+            <li><span aria-hidden="true">✦</span> Keepsake packaging for your trousseau</li>
+          </ul>
+          <div class="bridal-actions">
+            <button class="btn btn-gold" type="button" data-jump-category="Bridal Sets">
+              Explore Bridal Sets
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-5.5-5.5L19 12l-5.5 5.5"/></svg>
+            </button>
+            <button class="btn btn-ghost-light" type="button" data-prefill-interest="Bridal appointment">Book a Bridal Appointment</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OUR STORY -->
+    <section class="section story" id="story">
+      <div class="container story-grid">
+        <div class="story-visual" data-reveal>
+          <span class="story-frame" aria-hidden="true"></span>
+          <div class="story-image">
+            <img id="storyImage" src="public/images/editorial/story.jpg" alt="Hands adorned with delicate gold rings and bracelets" width="900" height="1100" loading="lazy">
+          </div>
+          <div class="story-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2.8c.9 5 3.3 7.4 8.3 8.3-5 .9-7.4 3.3-8.3 8.3-.9-5-3.3-7.4-8.3-8.3 5-.9 7.4-3.3 8.3-8.3Z" fill="currentColor"/></svg>
+            <span>SMALL BATCH<br>HAND FINISHED</span>
+          </div>
+        </div>
+        <div class="story-copy" data-reveal>
+          <p class="eyebrow"><span class="eyebrow-line"></span>Our Story</p>
+          <h2 class="section-title">Handcrafted slowly,<br><em>worn for a lifetime.</em></h2>
+          <p class="story-lead">Sang e Noor began with a simple belief: the jewellery you wear should feel like a memory you can hold. Every piece is drawn, set and polished in small batches by our artisans in Lahore — no shortcuts, no mass production.</p>
+          <ol class="story-steps">
+            <li>
+              <span class="step-no">01</span>
+              <div>
+                <h3>The sketch</h3>
+                <p>Each design starts on paper, inspired by Mughal arches, garden blooms and the quiet glamour of old Lahore.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-no">02</span>
+              <div>
+                <h3>The making</h3>
+                <p>Stones are hand-set and surfaces hand-polished in limited runs, so every piece gets the time it deserves.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-no">03</span>
+              <div>
+                <h3>The finishing</h3>
+                <p>Your piece is checked, wrapped in tissue and tucked into our signature keepsake box, ready to be gifted or kept.</p>
+              </div>
+            </li>
+          </ol>
+          <a href="#contact" class="btn btn-text">Talk to our studio
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-5.5-5.5L19 12l-5.5 5.5"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUOTE -->
+    <section class="quote-band" aria-label="A note from the studio">
+      <div class="container quote-inner" data-reveal>
+        <span class="quote-mark" aria-hidden="true">“</span>
+        <p class="eyebrow">A note from the studio</p>
+        <blockquote>Jewellery should feel like a memory <em>you can wear.</em></blockquote>
+        <span class="quote-sign">— The Sang e Noor Studio</span>
+      </div>
+    </section>
+
+    <!-- CUSTOM PIECE -->
+    <section class="section custom-piece" id="custom-piece" aria-labelledby="customPieceTitle">
+      <div class="container">
+        <div class="custom-head" data-reveal>
+          <div class="custom-head-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span>Custom Piece Studio</p>
+            <h2 class="section-title" id="customPieceTitle">Design it your way,<br><em>made only for you.</em></h2>
+          </div>
+          <div class="custom-head-side">
+            <p class="custom-lead">From the style and occasion to the size and engraving — choose every detail you love. Upload one or more reference photos and our studio will sketch, quote and handcraft your custom piece.</p>
+            <div class="custom-head-tags" aria-label="What you can customise">
+              <span>Jewellery type &amp; style</span>
+              <span>Occasion &amp; timeline</span>
+              <span>Size &amp; engraving</span>
+              <span>Reference photos</span>
+            </div>
+          </div>
+        </div>
+
+        <ol class="custom-steps" data-reveal>
+          <li>
+            <span class="step-no">01</span>
+            <div>
+              <h3>Upload your inspiration</h3>
+              <p>Add one or more clear photos of the piece you want made — any angle or reference works.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-no">02</span>
+            <div>
+              <h3>Pick every detail</h3>
+              <p>Choose the jewellery type, style, occasion, size and engraving.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-no">03</span>
+            <div>
+              <h3>We sketch, quote &amp; handcraft</h3>
+              <p>Our studio reviews your choices and replies with ideas, pricing and timing.</p>
+            </div>
+          </li>
+        </ol>
+
+        <form class="custom-form" id="customPieceForm" novalidate data-reveal>
+          <div class="hp-field" aria-hidden="true">
+            <label for="crWebsite">Leave this field empty</label>
+            <input id="crWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="form-head custom-form-head">
+            <div>
+              <h3>Build your custom piece</h3>
+              <span>Every choice is yours — pick what you love, or choose “Not sure yet” and we will guide you.</span>
+            </div>
+            <p class="custom-form-note"><span aria-hidden="true">✦</span> No payment is needed to send a request. We begin only once you love the design and quote.</p>
+          </div>
+
+          <div class="custom-group" role="group" aria-labelledby="cgPiece">
+            <div class="custom-group-head" id="cgPiece">
+              <span class="custom-step-no">01</span>
+              <div>
+                <h4>The piece</h4>
+                <p>What would you like us to make, and when do you need it?</p>
+              </div>
+            </div>
+            <div class="custom-fields">
+              <div class="field-stack">
+                <label class="field" for="crPieceType">
+                  <span>Jewellery type <i>*</i></span>
+                  <select id="crPieceType" name="pieceType" required>
+                    <option value="">Choose a type…</option>
+                    <optgroup label="Rings">
+                      <option value="Ring">Ring</option>
+                      <option value="Engagement / Couple Ring">Engagement / Couple Ring</option>
+                      <option value="Bridal Ring Set">Bridal Ring Set</option>
+                    </optgroup>
+                    <optgroup label="Necklaces &amp; Pendants">
+                      <option value="Necklace">Necklace</option>
+                      <option value="Choker">Choker</option>
+                      <option value="Pendant / Locket">Pendant / Locket</option>
+                      <option value="Bridal Set">Bridal Set</option>
+                    </optgroup>
+                    <optgroup label="Earrings">
+                      <option value="Earrings (pair)">Earrings (pair)</option>
+                      <option value="Single Earring">Single Earring</option>
+                      <option value="Jhumka / Chandbali">Jhumka / Chandbali</option>
+                    </optgroup>
+                    <optgroup label="Wrists">
+                      <option value="Bracelet">Bracelet</option>
+                      <option value="Bangle">Bangle</option>
+                      <option value="Kada">Kada</option>
+                    </optgroup>
+                    <optgroup label="Other">
+                      <option value="Anklet">Anklet</option>
+                      <option value="Nose Pin">Nose Pin</option>
+                      <option value="Brooch / Pin">Brooch / Pin</option>
+                      <option value="Something else">Something else</option>
+                    </optgroup>
+                  </select>
+                </label>
+                <div class="other-box" id="crPieceTypeOtherBox" hidden>
+                  <span class="other-hint">You chose “Something else” — search or type your own below.</span>
+                  <label class="search-input" for="crPieceTypeOther">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.2 4.2"/></svg>
+                    <input id="crPieceTypeOther" name="pieceTypeOther" type="search" placeholder="Type the jewellery type you want…" maxlength="60" autocomplete="off" aria-label="Type your own jewellery type">
+                  </label>
+                </div>
+              </div>
+              <div class="field-stack">
+                <label class="field" for="crStyle">
+                  <span>Design style</span>
+                  <select id="crStyle" name="style">
+                    <option value="Not sure yet">Not sure yet</option>
+                    <option value="Minimal &amp; modern">Minimal &amp; modern</option>
+                    <option value="Traditional">Traditional</option>
+                    <option value="Bridal / Mughal">Bridal / Mughal</option>
+                    <option value="Kundan &amp; Polki">Kundan &amp; Polki</option>
+                    <option value="Temple">Temple</option>
+                    <option value="Vintage / Antique">Vintage / Antique</option>
+                    <option value="Statement">Statement</option>
+                    <option value="Everyday">Everyday</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </label>
+                <div class="other-box" id="crStyleOtherBox" hidden>
+                  <span class="other-hint">You chose “Other” — search or type your own below.</span>
+                  <label class="search-input" for="crStyleOther">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.2 4.2"/></svg>
+                    <input id="crStyleOther" name="styleOther" type="search" placeholder="Type the design style you want…" maxlength="60" autocomplete="off" aria-label="Type your own design style">
+                  </label>
+                </div>
+              </div>
+              <div class="field-stack">
+                <label class="field" for="crOccasion">
+                  <span>Occasion</span>
+                  <select id="crOccasion" name="occasion">
+                    <option value="Not sure yet">Not sure yet</option>
+                    <option value="Bridal / Wedding">Bridal / Wedding</option>
+                    <option value="Engagement">Engagement</option>
+                    <option value="Anniversary">Anniversary</option>
+                    <option value="Birthday">Birthday</option>
+                    <option value="Gift">Gift</option>
+                    <option value="Eid / Festive">Eid / Festive</option>
+                    <option value="Daily wear">Daily wear</option>
+                    <option value="Self-treat">Self-treat</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </label>
+                <div class="other-box" id="crOccasionOtherBox" hidden>
+                  <span class="other-hint">You chose “Other” — search or type your own below.</span>
+                  <label class="search-input" for="crOccasionOther">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.2 4.2"/></svg>
+                    <input id="crOccasionOther" name="occasionOther" type="search" placeholder="Type the occasion you have in mind…" maxlength="100" autocomplete="off" aria-label="Type your own occasion">
+                  </label>
+                </div>
+              </div>
+              <div class="field-stack">
+                <label class="field" for="crNeededBy">
+                  <span>Needed by <small>(optional)</small></span>
+                  <input id="crNeededBy" name="neededBy" type="text" placeholder="e.g. Wedding in March, gift by Eid" maxlength="100">
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="custom-group" role="group" aria-labelledby="cgSize">
+            <div class="custom-group-head" id="cgSize">
+              <span class="custom-step-no">02</span>
+              <div>
+                <h4>Size &amp; engraving</h4>
+                <p>Share measurements and a personal message for your piece.</p>
+              </div>
+            </div>
+            <div class="custom-fields">
+              <label class="field" for="crSize">
+                <span>Size / measurements <small>(optional)</small></span>
+                <input id="crSize" name="size" type="text" placeholder="e.g. Ring size 7, chain 18 in, bangle 2.6" maxlength="120">
+              </label>
+              <label class="field" for="crEngraving">
+                <span>Engraving <small>(optional)</small></span>
+                <input id="crEngraving" name="engraving" type="text" placeholder="e.g. A &amp; M — 14.02.2026" maxlength="120">
+              </label>
+            </div>
+          </div>
+
+          <div class="custom-group" role="group" aria-labelledby="cgPhoto">
+            <div class="custom-group-head" id="cgPhoto">
+              <span class="custom-step-no">03</span>
+              <div>
+                <h4>Reference photos</h4>
+                <p>Show us the piece you have in mind — add one or more photos, sketches or screenshots.</p>
+              </div>
+            </div>
+            <div class="upload-field">
+              <span class="upload-label">Reference photos <i>*</i> <small>(1 or more · up to 6 photos · JPG, PNG, WebP or AVIF · up to 8 MB each)</small></span>
+              <div class="upload-box" id="crUploadBox">
+                <div class="upload-previews" id="crPreviews" hidden></div>
+                <label class="upload-trigger" id="crUploadTrigger" for="crImageInput">
+                  <span class="upload-trigger-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M12 16V5m-4 4 4-4 4 4"/><path d="M4.5 15.5v2.5a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5v-2.5"/></svg>
+                  </span>
+                  <span class="upload-trigger-text">
+                    <strong id="crUploadText">Upload photos of the jewellery you want</strong>
+                    <small id="crUploadHint">Choose one or more photos, or drag &amp; drop them here</small>
+                  </span>
+                </label>
+                <input id="crImageInput" type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple hidden>
+              </div>
+            </div>
+          </div>
+
+          <div class="custom-group" role="group" aria-labelledby="cgDetails">
+            <div class="custom-group-head" id="cgDetails">
+              <span class="custom-step-no">04</span>
+              <div>
+                <h4>Your details</h4>
+                <p>Leave a phone number or email so we can reply, plus anything else about your dream piece.</p>
+              </div>
+            </div>
+            <div class="custom-fields">
+              <label class="field" for="crName">
+                <span>Full name <i>*</i></span>
+                <input id="crName" name="name" type="text" autocomplete="name" placeholder="e.g. Ayesha Khan" maxlength="80" required>
+              </label>
+              <label class="field" for="crPhone">
+                <span>Phone / WhatsApp <small>(or email)</small></span>
+                <input id="crPhone" name="phone" type="tel" autocomplete="tel" placeholder="+92 3XX XXXXXXX" maxlength="30">
+              </label>
+              <label class="field" for="crEmail">
+                <span>Email <small>(or phone)</small></span>
+                <input id="crEmail" name="email" type="email" autocomplete="email" placeholder="you@email.com" maxlength="120">
+              </label>
+              <label class="field field-wide" for="crDetails">
+                <span>Describe your dream piece <i>*</i></span>
+                <textarea id="crDetails" name="details" rows="4" placeholder="Share the inspiration, any details not covered above, your delivery city and anything else you have in mind…" maxlength="1500" required></textarea>
+              </label>
+            </div>
+          </div>
+
+          <p class="form-error" id="customPieceError" role="alert" hidden></p>
+          <button class="btn btn-dark btn-submit" id="customPieceSubmit" type="submit">
+            <span class="btn-label">Send Custom Piece Request</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-5.5-5.5L19 12l-5.5 5.5"/></svg>
+          </button>
+          <div class="form-success" id="customPieceSuccess" role="status" hidden>
+            <span class="success-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
+            </span>
+            <div>
+              <strong>Custom piece request received — thank you!</strong>
+              <p>Our studio will review your reference photos and every choice you made, then get back to you within one working day.</p>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-copy" data-reveal>
+          <p class="eyebrow"><span class="eyebrow-line"></span>Private Viewing</p>
+          <h2 class="section-title">Let's find your <em>something special.</em></h2>
+          <p class="contact-lead">Planning a bridal look, wondering about a size, or have your eye on a piece? Leave a note and our studio will get back to you within one working day.</p>
+          <ul class="contact-details" id="contactDetails"></ul>
+          <div class="contact-cta-row" id="contactQuickLinks"></div>
+          <div class="contact-note">
+            <span class="contact-note-icon" aria-hidden="true">✦</span>
+            <p>Every enquiry is personal. Share your size, ideas or inspiration and we will help you choose with care.</p>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contactForm" novalidate data-reveal>
+          <div class="hp-field" aria-hidden="true">
+            <label for="cfWebsite">Leave this field empty</label>
+            <input id="cfWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="form-head">
+            <h3>Send an enquiry</h3>
+            <span>No payment needed — just a friendly conversation.</span>
+          </div>
+          <div class="form-row">
+            <label class="field" for="cfName">
+              <span>Full name <i>*</i></span>
+              <input id="cfName" name="name" type="text" autocomplete="name" placeholder="e.g. Ayesha Khan" maxlength="80" required>
+            </label>
+            <label class="field" for="cfPhone">
+              <span>Phone / WhatsApp</span>
+              <input id="cfPhone" name="phone" type="tel" autocomplete="tel" placeholder="+92 3XX XXXXXXX" maxlength="30">
+            </label>
+          </div>
+          <div class="form-row">
+            <label class="field" for="cfEmail">
+              <span>Email <small>(optional if phone added)</small></span>
+              <input id="cfEmail" name="email" type="email" autocomplete="email" placeholder="you@email.com" maxlength="120">
+            </label>
+            <label class="field" for="cfInterest">
+              <span>I'm interested in</span>
+              <select id="cfInterest" name="interest">
+                <option value="General enquiry">General enquiry</option>
+                <option value="Bridal appointment">Bridal appointment</option>
+                <option value="Custom piece">Custom piece</option>
+                <option value="Gifting help">Gifting help</option>
+                <option value="Order &amp; delivery">Order &amp; delivery</option>
+              </select>
+            </label>
+          </div>
+          <div class="product-interest" id="productInterest" hidden>
+            <img id="productInterestImg" src="" alt="" width="44" height="54">
+            <span>Enquiring about <strong id="productInterestName"></strong></span>
+            <button type="button" id="clearProductInterest" aria-label="Remove piece from enquiry">×</button>
+          </div>
+          <label class="field" for="cfMessage">
+            <span>Your message <i>*</i></span>
+            <textarea id="cfMessage" name="message" rows="4" placeholder="Tell us what you're looking for — size, occasion, delivery city…" maxlength="1500" required></textarea>
+          </label>
+          <p class="form-error" id="contactError" role="alert" hidden></p>
+          <button class="btn btn-dark btn-submit" id="contactSubmit" type="submit">
+            <span class="btn-label">Send Enquiry</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-5.5-5.5L19 12l-5.5 5.5"/></svg>
+          </button>
+          <div class="form-success" id="contactSuccess" role="status" hidden>
+            <span class="success-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
+            </span>
+            <div>
+              <strong>Thank you — your note is with our studio.</strong>
+              <p>We will get back to you within one working day. For anything urgent, feel free to reach out on WhatsApp or Instagram.</p>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- CLIENT REVIEWS -->
+    <section class="section reviews" id="reviews">
+      <div class="container">
+        <div class="section-head reviews-head" data-reveal>
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span>Client Reviews</p>
+            <h2 class="section-title">Loved, worn, <em>and reviewed.</em></h2>
+          </div>
+          <p class="section-desc">Words from clients who found their piece. Bought something you love? Leave a review with a photo — or just your words.</p>
+        </div>
+
+        <div class="reviews-grid">
+          <div class="reviews-main" data-reveal>
+            <div class="reviews-summary" id="reviewsSummary" aria-live="polite"></div>
+            <div class="reviews-list" id="reviewsList"></div>
+            <div class="empty-state reviews-empty" id="reviewsEmpty" hidden>
+              <span class="empty-spark" aria-hidden="true">✦</span>
+              <h3>No reviews yet</h3>
+              <p>Be the first to share your experience with Sang e Noor — your words will appear right here.</p>
+            </div>
+            <button class="btn btn-outline reviews-more" id="reviewsMore" type="button" hidden>Show more reviews</button>
+          </div>
+
+          <form class="review-form" id="reviewForm" novalidate data-reveal>
+            <div class="hp-field" aria-hidden="true">
+              <label for="rvWebsite">Leave this field empty</label>
+              <input id="rvWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <div class="form-head">
+              <h3>Write a review</h3>
+              <span>Share your experience with the studio — it helps other clients choose with confidence.</span>
+            </div>
+            <div class="form-row">
+              <label class="field" for="rvName">
+                <span>Your name <i>*</i></span>
+                <input id="rvName" name="name" type="text" autocomplete="name" placeholder="e.g. Ayesha K." maxlength="60" required>
+              </label>
+              <label class="field" for="rvCity">
+                <span>City <small>(optional)</small></span>
+                <input id="rvCity" name="city" type="text" placeholder="e.g. Lahore" maxlength="60">
+              </label>
+            </div>
+
+            <fieldset class="rating-field">
+              <legend>Your rating <i>*</i></legend>
+              <div class="rating-picker" id="ratingPicker" role="radiogroup" aria-label="Your rating">
+                <button class="rating-star" type="button" data-rating="1" role="radio" aria-checked="false" aria-label="1 star">★</button>
+                <button class="rating-star" type="button" data-rating="2" role="radio" aria-checked="false" aria-label="2 stars">★</button>
+                <button class="rating-star" type="button" data-rating="3" role="radio" aria-checked="false" aria-label="3 stars">★</button>
+                <button class="rating-star" type="button" data-rating="4" role="radio" aria-checked="false" aria-label="4 stars">★</button>
+                <button class="rating-star is-active" type="button" data-rating="5" role="radio" aria-checked="true" aria-label="5 stars">★</button>
+              </div>
+              <span class="rating-caption" id="ratingCaption">5 out of 5 — Loved it</span>
+            </fieldset>
+
+            <label class="field" for="rvText">
+              <span>Your review <i>*</i></span>
+              <textarea id="rvText" name="text" rows="4" placeholder="Tell us about the piece, the quality, the packaging or the service…" maxlength="1000" required></textarea>
+            </label>
+
+            <div class="upload-field">
+              <span class="upload-label">Add a photo <small>(optional — text-only reviews are welcome too)</small></span>
+              <div class="upload-box upload-box-compact" id="rvUploadBox">
+                <div class="upload-preview" id="rvPreview" hidden>
+                  <img id="rvPreviewImg" src="" alt="Review photo preview" width="72" height="72">
+                  <div class="upload-preview-info">
+                    <strong>Photo added</strong>
+                    <span id="rvFileName">photo.jpg</span>
+                  </div>
+                  <button class="upload-remove" id="rvRemoveImage" type="button" aria-label="Remove review photo">×</button>
+                </div>
+                <label class="upload-trigger" id="rvUploadTrigger" for="rvImageInput">
+                  <span class="upload-trigger-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M12 16V5m-4 4 4-4 4 4"/><path d="M4.5 15.5v2.5a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5v-2.5"/></svg>
+                  </span>
+                  <span class="upload-trigger-text">
+                    <strong id="rvUploadText">Upload a photo (optional)</strong>
+                    <small>Tap to choose or drag &amp; drop · up to 8 MB</small>
+                  </span>
+                </label>
+                <input id="rvImageInput" type="file" accept="image/jpeg,image/png,image/webp,image/avif" hidden>
+              </div>
+            </div>
+
+            <p class="form-error" id="reviewError" role="alert" hidden></p>
+            <button class="btn btn-dark btn-submit" id="reviewSubmit" type="submit">
+              <span class="btn-label">Post Review</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-5.5-5.5L19 12l-5.5 5.5"/></svg>
+            </button>
+            <div class="form-success" id="reviewSuccess" role="status" hidden>
+              <span class="success-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
+              </span>
+              <div>
+                <strong>Thank you — your review is live!</strong>
+                <p>We are so glad you love your piece. Your words are now helping other clients choose theirs.</p>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-top">
+      <div class="footer-brand">
+        <a href="#top" class="brand brand-light" aria-label="Sang e Noor — back to top">
+          <img class="brand-mark" src="public/images/brand/logo.png" alt="" width="713" height="619">
+          <span class="brand-text">
+            <span class="brand-name" data-brand>Sang e Noor</span>
+            <span class="brand-tag" data-tagline>Fine Jewellery</span>
+          </span>
+        </a>
+        <p>Quietly luxurious, handcrafted jewellery for the moments you will remember — made in small batches, with love, in Pakistan.</p>
+        <div class="footer-social" id="footerSocial"></div>
+      </div>
+      <div class="footer-col">
+        <h3>Explore</h3>
+        <a href="#collections">Collections</a>
+        <a href="#shop">The Collection</a>
+        <a href="#bridal">The Bridal Edit</a>
+        <a href="#custom-piece">Custom Piece</a>
+        <a href="#story">Our Story</a>
+        <a href="#reviews">Client Reviews</a>
+      </div>
+      <div class="footer-col">
+        <h3>Client Care</h3>
+        <button type="button" data-prefill-interest="Bridal appointment">Bridal Appointments</button>
+        <button type="button" data-prefill-interest="Custom piece">Custom Piece</button>
+        <button type="button" data-prefill-interest="Gifting help">Gifting Help</button>
+        <button type="button" data-prefill-interest="Order &amp; delivery">Delivery &amp; Care</button>
+        <a href="#contact">Contact the Studio</a>
+      </div>
+      <div class="footer-col footer-visit">
+        <h3>The Studio</h3>
+        <p id="footerAddress">Karachi, Pakistan</p>
+        <p id="footerHours">to connect with me</p>
+        <div id="footerContact"></div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span id="year">2026</span> <span data-brand>Sang e Noor</span>. All rights reserved.</p>
+      <div class="footer-bottom-right">
+        <span>Handcrafted in Pakistan</span>
+        <a href="admin.html" class="admin-link">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>
+          Owner Login
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PICKS DRAWER -->
+  <aside class="side-drawer picks-drawer" id="picksDrawer" aria-hidden="true" aria-labelledby="picksTitle" hidden>
+    <div class="drawer-head">
+      <div>
+        <p class="eyebrow">Saved for later</p>
+        <h2 class="drawer-title" id="picksTitle">My Picks <span class="drawer-count" id="picksDrawerCount">0</span></h2>
+      </div>
+      <button class="icon-btn drawer-close" id="closePicks" type="button" aria-label="Close my picks">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="picksList"></div>
+    <div class="drawer-foot" id="picksFooter">
+      <p>Send us your shortlist and we'll help you choose, size and gift-wrap each piece.</p>
+      <button class="btn btn-dark btn-block" id="enquirePicks" type="button">Enquire about my picks</button>
+      <button class="btn btn-text btn-block" id="clearPicks" type="button">Clear all picks</button>
+    </div>
+  </aside>
+
+  <!-- PRODUCT MODAL -->
+  <div class="modal" id="productModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="pmTitle" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-panel product-modal-panel" role="document">
+      <button class="modal-close" type="button" data-close-modal aria-label="Close product details">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+      <div class="pm-grid">
+        <div class="pm-gallery">
+          <div class="pm-main">
+            <img id="pmImage" src="" alt="">
+            <span class="pm-badge" id="pmBadge" hidden></span>
+          </div>
+          <div class="pm-thumbs" id="pmThumbs"></div>
+        </div>
+        <div class="pm-info">
+          <p class="eyebrow" id="pmCategory">Necklaces</p>
+          <h2 id="pmTitle">Piece name</h2>
+          <div class="pm-order" id="pmOrder" aria-label="Price and quantity">
+            <div class="pm-order-row pm-order-unit">
+              <span class="pm-order-label">Price per piece</span>
+              <span class="pm-unit-wrap">
+                <strong class="pm-price" id="pmPrice">PKR 0</strong>
+                <span class="pm-compare" id="pmCompare" hidden></span>
+              </span>
+            </div>
+            <div class="pm-order-row pm-order-qty">
+              <span class="pm-order-label" id="pmQtyLabel">Quantity</span>
+              <div class="qty-stepper" role="group" aria-labelledby="pmQtyLabel">
+                <button class="qty-btn" id="pmQtyMinus" type="button" aria-label="Decrease quantity">−</button>
+                <input class="qty-input" id="pmQty" type="number" min="1" max="99" step="1" value="1" inputmode="numeric" autocomplete="off" aria-label="Quantity">
+                <button class="qty-btn" id="pmQtyPlus" type="button" aria-label="Increase quantity">+</button>
+              </div>
+            </div>
+            <div class="pm-order-row pm-order-total">
+              <span class="pm-order-label">Total price</span>
+              <strong class="pm-total" id="pmTotal" aria-live="polite">PKR 0</strong>
+            </div>
+          </div>
+          <p class="pm-desc" id="pmDesc"></p>
+          <div class="pm-details-wrap">
+            <h3>The details</h3>
+            <ul class="pm-details" id="pmDetails"></ul>
+          </div>
+          <div class="pm-status-row">
+            <span class="pm-status" id="pmStatus">In stock</span>
+            <span class="pm-sku" id="pmSku"></span>
+          </div>
+          <div class="pm-actions">
+            <button class="btn btn-dark btn-block" id="pmEnquire" type="button">
+              <span id="pmEnquireLabel">Order this piece</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-5.5-5.5L19 12l-5.5 5.5"/></svg>
+            </button>
+            <div class="pm-actions-row">
+              <a class="btn btn-outline" id="pmWhatsapp" href="#" target="_blank" rel="noopener" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.7a8 8 0 0 1-11.8 7L4 20l1.3-4A8 8 0 1 1 20 11.7Z"/><path d="M9 9.2c.5 2.8 2.9 5.1 5.7 5.7l.9-1.1 1.8.9c-.2 1-1.2 1.8-2.3 1.6-3.6-.6-6.7-3.7-7.3-7.3-.2-1 .6-2 1.6-2.3l.9 1.8L9 9.2Z"/></svg>
+                WhatsApp
+              </a>
+              <button class="btn btn-outline" id="pmPick" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3S4.5 15.9 4.5 9.9a4.2 4.2 0 0 1 7.5-2.6 4.2 4.2 0 0 1 7.5 2.6c0 6-7.5 10.4-7.5 10.4Z"/></svg>
+                <span id="pmPickLabel">Add to My Picks</span>
+              </button>
+            </div>
+          </div>
+          <p class="pm-wa-note" id="pmWhatsAppNote" role="status" aria-live="polite" hidden></p>
+          <p class="pm-note"><span aria-hidden="true">✦</span> Each piece arrives in our signature keepsake box, ready to gift.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING WHATSAPP LINK -->
+  <a class="floating-wa" id="floatingWhatsapp" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="Chat on WhatsApp" hidden></a>
+
+  <!-- MOBILE VIEW PREVIEW -->
+  <div class="mp-layer" id="mobilePreview" role="dialog" aria-modal="true" aria-labelledby="mpTitle" hidden>
+    <div class="mp-backdrop" data-close-mobile-preview></div>
+    <div class="mp-shell">
+      <div class="mp-bar">
+        <div class="mp-bar-copy">
+          <span class="mp-dot" aria-hidden="true"></span>
+          <strong id="mpTitle">Mobile preview</strong>
+          <span>390 px &middot; live</span>
+        </div>
+        <button class="btn btn-gold btn-small" id="mpClose" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v11H4zM9 7V5h6v2"/></svg>
+          <span class="mp-close-desktop">Desktop view</span>
+          <span class="mp-close-mobile">Close preview</span>
+        </button>
+      </div>
+      <div class="mp-phone">
+        <span class="mp-notch" aria-hidden="true"></span>
+        <iframe id="mpFrame" title="Mobile preview of the Sang e Noor storefront" src="about:blank"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
