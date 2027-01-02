@@ -77,6 +77,44 @@
       "details": "18K rose-gold plating\nPink cubic zirconia centre stone\nPavé-set split shank\nSizes 6–9 available — mention your size at enquiry"
     },
     {
+      "id": "p-755beab77b",
+      "name": "white stone set",
+      "category": "Bridal Sets",
+      "price": 500,
+      "compareAtPrice": null,
+      "badge": "",
+      "status": "in-stock",
+      "featured": false,
+      "sku": "ZN-32640",
+      "images": [
+        {
+          "url": "/uploads/up-myf1dpnn-1c75fd89bb.jpg",
+          "alt": "white stone set — jewellery photograph 1"
+        }
+      ],
+      "description": "white stone set",
+      "details": ""
+    },
+    {
+      "id": "p-8df64067e3",
+      "name": "ball bracelet",
+      "category": "Bracelets",
+      "price": 400,
+      "compareAtPrice": null,
+      "badge": "",
+      "status": "in-stock",
+      "featured": false,
+      "sku": "ZN-55986",
+      "images": [
+        {
+          "url": "/uploads/up-myf139nl-4fd5361620.jpg",
+          "alt": "ball bracelet — jewellery photograph 1"
+        }
+      ],
+      "description": "ball bracelet",
+      "details": ""
+    },
+    {
       "id": "p-f76ce3c909",
       "name": "ball bracelet",
       "category": "Bracelets",
@@ -291,7 +329,7 @@
       "id": "cat-bridal-sets",
       "name": "Bridal Sets",
       "description": "Heirloom-worthy sets for your big day.",
-      "count": 3
+      "count": 4
     },
     {
       "id": "cat-necklaces",
@@ -315,7 +353,7 @@
       "id": "cat-bracelets",
       "name": "Bracelets",
       "description": "Tennis bracelets and delicate wrist candy.",
-      "count": 3
+      "count": 4
     }
   ],
   "reviews": [
@@ -380,5 +418,5 @@
     "address": "Karachi, Pakistan",
     "hours": "to connect with me"
   },
-  "updatedAt": "2027-01-02T22:57:25.891Z"
+  "updatedAt": "2027-01-02T23:12:42.799Z"
 }
