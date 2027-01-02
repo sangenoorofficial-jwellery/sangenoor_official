@@ -77,6 +77,25 @@
       "details": "18K rose-gold plating\nPink cubic zirconia centre stone\nPavé-set split shank\nSizes 6–9 available — mention your size at enquiry"
     },
     {
+      "id": "p-f76ce3c909",
+      "name": "ball bracelet",
+      "category": "Bracelets",
+      "price": 500,
+      "compareAtPrice": null,
+      "badge": "",
+      "status": "in-stock",
+      "featured": false,
+      "sku": "ZN-20292",
+      "images": [
+        {
+          "url": "/uploads/up-myf0u5el-ad43ef03fe.jpg",
+          "alt": "ball bracelet — jewellery photograph 1"
+        }
+      ],
+      "description": "make feel luxury",
+      "details": ""
+    },
+    {
       "id": "p-5c68965859",
       "name": "kohy noor set",
       "category": "Bridal Sets",
@@ -296,7 +315,7 @@
       "id": "cat-bracelets",
       "name": "Bracelets",
       "description": "Tennis bracelets and delicate wrist candy.",
-      "count": 2
+      "count": 3
     }
   ],
   "reviews": [
@@ -361,5 +380,5 @@
     "address": "Karachi, Pakistan",
     "hours": "to connect with me"
   },
-  "updatedAt": "2026-12-31T20:03:47.788Z"
+  "updatedAt": "2027-01-02T22:57:25.891Z"
 }
