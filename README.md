@@ -59,7 +59,7 @@ The project is ready to publish on GitHub Pages. The repository root now contain
 - `404.html` and `admin.html` — branded not-found page and a local-studio notice for the Owner Studio link.
 - `catalog.js` / `catalog.json` — public catalogue snapshot generated from `data/catalog.json` (published pieces, categories, public settings and client reviews only).
 - `uploads/` — copies of the public product and review photos used by that snapshot. Private custom-request photos (`cr-*`) are never copied.
-- `.nojekyll` and `.github/workflows/pages.yml` — Pages configuration and automatic deployment workflow.
+- `.nojekyll` — tells GitHub Pages to publish every file exactly as-is.
 - `tools/build-pages.js` — regenerates the root Pages files and `uploads/` from the current live studio data.
 
 ### Publish on GitHub Pages
@@ -78,8 +78,8 @@ The project is ready to publish on GitHub Pages. The repository root now contain
 
    `data/`, `public/uploads/` and `dist/` are ignored by `.gitignore`, so private customer data and the admin password hash are never pushed.
 
-3. In the GitHub repository, open **Settings → Pages → Build and deployment** and choose **Source: GitHub Actions**. The included workflow runs `node tools/build-pages.js --out dist` and publishes only the static storefront files. You can also choose **Deploy from a branch → main → / (root)** because `index.html` and `.nojekyll` are already at the root.
-4. Wait for the Pages workflow to finish, then open `https://<username>.github.io/<repo>/`.
+3. In the GitHub repository, open **Settings → Pages → Build and deployment** and choose **Source: Deploy from a branch**, then select branch **main** and folder **/ (root)**. The root already contains `index.html`, `.nojekyll` and every public storefront asset, so no build step or workflow is needed.
+4. Wait for the Pages build to finish, then open `https://<username>.github.io/<repo>/`.
 
 ### Refresh the Pages snapshot after editing the shop
 
@@ -90,7 +90,7 @@ node tools/build-pages.js
 # or: npm run pages:build
 ```
 
-Then commit and push the updated root files (`index.html`, `404.html`, `admin.html`, `catalog.js`, `catalog.json`, `uploads/`). The workflow publishes the new snapshot automatically.
+Then commit and push the updated root files (`index.html`, `404.html`, `admin.html`, `catalog.js`, `catalog.json`, `uploads/`). GitHub Pages rebuilds the site automatically from the `main` branch root.
 
 ### What works on GitHub Pages
 
@@ -209,8 +209,6 @@ sangenoorofficial-jewellery/
 ├─ catalog.json           Same public catalogue snapshot as plain JSON (generated)
 ├─ uploads/               Copies of public product/review photos used by the Pages snapshot
 ├─ .nojekyll              Tells GitHub Pages to publish the files as-is
-├─ .github/workflows/
-│  └─ pages.yml           Automatic GitHub Pages deployment workflow
 ├─ tools/
 │  └─ build-pages.js      Rebuilds the root Pages snapshot; --out <dir> packs a clean deploy folder
 ├─ lib/
