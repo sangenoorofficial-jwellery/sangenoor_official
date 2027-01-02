@@ -11,6 +11,24 @@
   const STATIC_ASSET_BASE = DOC_ROOT.dataset.znAssetBase || '';
   const STATIC_UPLOAD_BASE = DOC_ROOT.dataset.znUploadBase || STATIC_ASSET_BASE;
 
+  // Orders, reviews and custom-piece requests are saved by the serverless API
+  // (api/ on Vercel). The static build sets data-zn-api-base to the live Vercel
+  // address, so GitHub Pages and the Vercel site share the same inbox.
+  const STATIC_API_BASE = (() => {
+    const raw = String(DOC_ROOT.dataset.znApiBase || '').trim();
+    if (!raw) return '';
+    try {
+      const url = new URL(raw, window.location.href);
+      const local = url.protocol === 'http:' && /^(localhost|127\.0\.0\.1)$/.test(url.hostname);
+      if (url.protocol !== 'https:' && !local) return '';
+      return url.href.replace(/\/+$/, '');
+    } catch {
+      return '';
+    }
+  })();
+  const apiUrl = (path) => (STATIC_MODE ? `${STATIC_API_BASE}${path}` : path);
+  const LIVE_API_READY = !STATIC_MODE || Boolean(STATIC_API_BASE);
+
   /* ------------------------------------------------------------------ */
   /* Helpers + icons                                                     */
   /* ------------------------------------------------------------------ */
@@ -54,10 +72,13 @@
   const badgeClass = (badge) => BADGE_CLASSES[badge] || '';
   const WHATSAPP_DIGITS = (value) => String(value || '').replace(/[^0-9]/g, '');
 
-  // Only photos stored inside this website's own image/upload folders are ever rendered.
+  // Only photos stored inside this website's own image/upload folders, or
+  // review photos served by our own review-image API, are ever rendered.
   const SAFE_IMAGE_RE = /^\/(?:images|uploads)\/[A-Za-z0-9][A-Za-z0-9._/-]*$/;
+  const SAFE_REVIEW_IMAGE_RE = /^\/api\/review-image\?path=review-media%2Frev-[a-z0-9]+-[a-z0-9]+\.(?:jpg|jpeg|png|webp|avif)$/;
   const safeImageUrl = (value) => {
     const url = String(value || '');
+    if (SAFE_REVIEW_IMAGE_RE.test(url)) return STATIC_MODE ? `${STATIC_API_BASE}${url}` : url;
     if (!SAFE_IMAGE_RE.test(url) || url.includes('..') || url.includes('//')) return '';
     if (!STATIC_MODE) return url;
     return url.startsWith('/images/')
@@ -582,10 +603,37 @@
       renderCatalogueShell();
       syncPicksUI();
       renderReviews();
+      loadLiveReviews();
     } catch (error) {
       console.error(error);
       state.loaded = true;
       renderLoadError();
+    }
+  }
+
+  // Live reviews posted from the website are stored by the serverless API.
+  // Merge them with the studio's printed reviews (deduplicated by id).
+  function mergeLiveReviews(incoming) {
+    if (!Array.isArray(incoming) || !incoming.length) return;
+    const existing = new Set(state.reviews.map((review) => review.id));
+    const fresh = incoming.filter((review) => review && typeof review.id === 'string' && !existing.has(review.id));
+    if (!fresh.length) return;
+    state.reviews = [...fresh, ...state.reviews].sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+    renderReviews();
+  }
+
+  async function loadLiveReviews() {
+    if (!STATIC_MODE || !STATIC_API_BASE) return;
+    try {
+      const response = await fetch(`${STATIC_API_BASE}/api/reviews`, {
+        headers: { Accept: 'application/json' },
+        cache: 'no-store',
+      });
+      if (!response.ok) return;
+      const data = await response.json();
+      mergeLiveReviews(data && data.reviews);
+    } catch {
+      /* The printed reviews stay visible if the live list cannot be reached. */
     }
   }
 
@@ -744,47 +792,6 @@
     } catch {
       return false;
     }
-  }
-
-  function dataUrlToBlob(dataUrl) {
-    try {
-      const match = /^data:([^;,]+)?(?:;base64)?,(.*)$/s.exec(String(dataUrl || ''));
-      if (!match) return null;
-      const mime = match[1] || 'image/jpeg';
-      const binary = atob(match[2].replace(/\s+/g, ''));
-      const bytes = new Uint8Array(binary.length);
-      for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
-      return new Blob([bytes], { type: mime });
-    } catch {
-      return null;
-    }
-  }
-
-  function fileExtensionForMime(mime) {
-    const type = String(mime || '').toLowerCase();
-    if (type.includes('png')) return 'png';
-    if (type.includes('webp')) return 'webp';
-    if (type.includes('avif')) return 'avif';
-    return 'jpg';
-  }
-
-  function saveDataUrlPhoto(dataUrl, baseName) {
-    const blob = dataUrlToBlob(dataUrl);
-    if (!blob) return false;
-    return savePhotoToDownloads(blob, `${baseName}.${fileExtensionForMime(blob.type)}`);
-  }
-
-  // Opens a WhatsApp chat draft in a new tab (used by the static GitHub Pages
-  // build, where there is no Node server to save forms or uploads).
-  function openWhatsAppDraft(text) {
-    const href = waLink(text);
-    if (!href) return false;
-    const win = window.open(href, '_blank');
-    if (win) {
-      try { win.opener = null; } catch { /* ignore */ }
-      return true;
-    }
-    return false;
   }
 
   function setFormSuccess(node, title, text) {
@@ -949,38 +956,25 @@
       return;
     }
 
+    const orderedProduct = interest === 'Product enquiry' ? state.enquiryProduct : null;
+    const order = orderedProduct ? orderSummary(orderedProduct, state.enquiryQuantity) : null;
     const payload = {
       name,
       phone,
       email,
       interest,
       message,
-      productId: interest === 'Product enquiry' && state.enquiryProduct ? state.enquiryProduct.id : '',
+      website: ($('#cfWebsite') && $('#cfWebsite').value) || '',
+      productId: orderedProduct ? orderedProduct.id : '',
+      productName: orderedProduct ? orderedProduct.name : '',
+      productSku: orderedProduct ? orderedProduct.sku || '' : '',
+      quantity: order ? order.quantity : 0,
+      unitPrice: order ? order.unit : 0,
+      totalPrice: order ? order.total : 0,
     };
 
-    if (STATIC_MODE) {
-      const lines = [
-        'Hello Sang e Noor!',
-        "I'd like to make an enquiry.",
-        `Name: ${name}`,
-        phone ? `Phone: ${phone}` : '',
-        email ? `Email: ${email}` : '',
-        interest ? `Interested in: ${interest}` : '',
-        state.enquiryProduct ? `Piece: ${state.enquiryProduct.name} (${formatPKR(state.enquiryProduct.price)})` : '',
-        `Message: ${message}`,
-      ].filter(Boolean);
-      if (!openWhatsAppDraft(lines.join('\n'))) {
-        showContactError('We could not open WhatsApp. Please allow pop-ups for this page, or message us directly on WhatsApp.');
-        return;
-      }
-      el.contactForm.reset();
-      state.enquiryProduct = null;
-      el.productInterest.hidden = true;
-      delete messageField.dataset.auto;
-      setFormSuccess(el.contactSuccess, 'WhatsApp is opening with your enquiry.', 'Tap Send in the WhatsApp chat to reach our studio. If the chat did not open, message us directly on WhatsApp or Instagram.');
-      el.contactSuccess.hidden = false;
-      showToast('Opening WhatsApp with your enquiry…');
-      el.contactSuccess.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    if (!LIVE_API_READY) {
+      showContactError('Sending is not available right now. Please try again shortly, or reach us on WhatsApp or Instagram.');
       return;
     }
 
@@ -991,7 +985,7 @@
     el.contactSubmit.disabled = true;
 
     try {
-      const response = await fetch('/api/contact', {
+      const response = await fetch(apiUrl('/api/contact'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify(payload),
@@ -1003,8 +997,21 @@
       state.enquiryProduct = null;
       el.productInterest.hidden = true;
       delete messageField.dataset.auto;
+      if (orderedProduct) {
+        setFormSuccess(
+          el.contactSuccess,
+          'Your order details are with our studio.',
+          'Thank you — we have received your order request and will contact you shortly to confirm availability, sizing and delivery. There is no need to send it on WhatsApp.'
+        );
+      } else {
+        setFormSuccess(
+          el.contactSuccess,
+          'Thank you — your note is with our studio.',
+          'We have received your message and will get back to you within one working day. There is no need to send it on WhatsApp.'
+        );
+      }
       el.contactSuccess.hidden = false;
-      showToast('Enquiry sent — thank you!');
+      showToast(orderedProduct ? 'Order details sent — thank you!' : 'Message sent — thank you!');
       el.contactSuccess.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     } catch (error) {
       showContactError(error.message || 'We could not send your enquiry. Please try again or reach us on WhatsApp.');
@@ -1169,37 +1176,8 @@
       return;
     }
 
-    if (STATIC_MODE) {
-      const photoData = picker ? picker.get() : '';
-      const lines = [
-        'Hello Sang e Noor!',
-        "I'd like to share a review.",
-        `Rating: ${rating} / 5`,
-        `Name: ${name}`,
-        city ? `City: ${city}` : '',
-        `Review: ${text}`,
-        photoData ? 'I will attach my photo in this chat.' : '',
-      ].filter(Boolean);
-      if (!openWhatsAppDraft(lines.join('\n'))) {
-        showReviewError('We could not open WhatsApp. Please allow pop-ups for this page, or message us directly on WhatsApp.');
-        return;
-      }
-      const savedPhoto = photoData ? saveDataUrlPhoto(photoData, `Sang-e-Noor-Review-${name.replace(/[^A-Za-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'Client'}`) : false;
-      el.reviewForm.reset();
-      state.reviewRating = 5;
-      updateRatingUI();
-      if (picker) picker.clear();
-      el.reviewError.hidden = true;
-      setFormSuccess(
-        el.reviewSuccess,
-        'WhatsApp is opening with your review.',
-        savedPhoto
-          ? 'Your photo was saved to Downloads — attach it in the WhatsApp chat, then tap Send to share your review with our studio.'
-          : 'Tap Send in the WhatsApp chat to share your review with our studio.'
-      );
-      el.reviewSuccess.hidden = false;
-      showToast('Opening WhatsApp to share your review…');
-      el.reviewSuccess.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    if (!LIVE_API_READY) {
+      showReviewError('Posting a review is not available right now. Please try again shortly.');
       return;
     }
 
@@ -1210,10 +1188,17 @@
     el.reviewSubmit.disabled = true;
 
     try {
-      const response = await fetch('/api/reviews', {
+      const response = await fetch(apiUrl('/api/reviews'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ name, city, rating, text, image: picker ? picker.get() : '' }),
+        body: JSON.stringify({
+          name,
+          city,
+          rating,
+          text,
+          image: picker ? picker.get() : '',
+          website: ($('#rvWebsite') && $('#rvWebsite').value) || '',
+        }),
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(data.error || 'Something went wrong. Please try again.');
@@ -1227,9 +1212,16 @@
         state.reviews = [data.review, ...state.reviews.filter((review) => review.id !== data.review.id)];
         state.reviewsShown = Math.max(3, Math.min(state.reviews.length, state.reviewsShown + 1));
         renderReviews();
+      } else {
+        loadLiveReviews();
       }
 
       el.reviewError.hidden = true;
+      setFormSuccess(
+        el.reviewSuccess,
+        'Thank you — your review is live!',
+        'We are so glad you love your piece. Your words are now helping other clients choose theirs.'
+      );
       el.reviewSuccess.hidden = false;
       showToast('Review posted — thank you!');
       el.reviewSuccess.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -1276,16 +1268,52 @@
     });
   }
 
-  async function prepareImageUpload(file) {
+  // The live API keeps each request under the serverless body limit (~4 MB),
+  // so photos posted from the hosted website are compressed a little further.
+  // A review carries one photo; a custom request can carry up to six.
+  const LIVE_REVIEW_IMAGE_BYTES = 1300 * 1024;
+  const LIVE_CUSTOM_IMAGE_BYTES = 480 * 1024;
+
+  function encodeImageWithinLimit(image, { maxSide, maxDataUrlBytes }) {
+    const width = image.naturalWidth || image.width;
+    const height = image.naturalHeight || image.height;
+    let side = maxSide;
+    let quality = 0.84;
+    for (let attempt = 0; attempt < 12; attempt += 1) {
+      const scale = Math.min(1, side / Math.max(width, height));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(width * scale));
+      canvas.height = Math.max(1, Math.round(height * scale));
+      const context = canvas.getContext('2d');
+      if (!context) throw new Error('Your browser could not prepare that photo. Please try another one.');
+      context.fillStyle = '#ffffff';
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      context.drawImage(image, 0, 0, canvas.width, canvas.height);
+      const output = canvas.toDataURL('image/jpeg', quality);
+      if (output.length <= maxDataUrlBytes) return output;
+      if (quality > 0.56) quality = Math.max(0.5, quality - 0.1);
+      else side = Math.round(side * 0.82);
+    }
+    throw new Error('That photo is too large to send. Please choose a smaller or simpler image.');
+  }
+
+  async function prepareImageUpload(file, purpose = 'review') {
     if (!file) throw new Error('Please choose a photo to upload.');
     const typeOk = IMAGE_TYPES.includes(file.type);
     const extOk = IMAGE_EXT_RE.test(file.name || '');
     if (!typeOk && !extOk) throw new Error('Only JPG, PNG, WebP or AVIF photos can be uploaded.');
     if (file.size > MAX_IMAGE_INPUT_BYTES) throw new Error('The photo must be smaller than 8 MB. Please choose a smaller image.');
 
+    const live = STATIC_MODE && Boolean(STATIC_API_BASE);
+    const liveLimits = live
+      ? (purpose === 'custom'
+        ? { maxSide: 1280, maxDataUrlBytes: LIVE_CUSTOM_IMAGE_BYTES }
+        : { maxSide: 1500, maxDataUrlBytes: LIVE_REVIEW_IMAGE_BYTES })
+      : { maxSide: 1500, maxDataUrlBytes: 6.4 * 1024 * 1024 };
+
     if (file.size <= 450 * 1024) {
       const direct = await readFileAsDataURL(file);
-      if (/^data:image\/(jpeg|png|webp|avif);base64,/i.test(direct)) return direct;
+      if (/^data:image\/(jpeg|png|webp|avif);base64,/i.test(direct) && direct.length <= liveLimits.maxDataUrlBytes) return direct;
     }
 
     // Resize and compress larger photos in the browser so uploads stay quick and well within limits.
@@ -1294,20 +1322,7 @@
     const height = image.naturalHeight || image.height;
     if (!width || !height) throw new Error('That file does not seem to be a readable photo. Please choose another image.');
 
-    const maxSide = 1500;
-    const scale = Math.min(1, maxSide / Math.max(width, height));
-    const canvas = document.createElement('canvas');
-    canvas.width = Math.max(1, Math.round(width * scale));
-    canvas.height = Math.max(1, Math.round(height * scale));
-    const context = canvas.getContext('2d');
-    if (!context) throw new Error('Your browser could not prepare that photo. Please try another one.');
-    context.fillStyle = '#ffffff';
-    context.fillRect(0, 0, canvas.width, canvas.height);
-    context.drawImage(image, 0, 0, canvas.width, canvas.height);
-
-    const output = canvas.toDataURL('image/jpeg', 0.84);
-    if (output.length > 6.4 * 1024 * 1024) throw new Error('That photo is still too large. Please choose a smaller image.');
-    return output;
+    return encodeImageWithinLimit(image, liveLimits);
   }
 
   function createImagePicker(options) {
@@ -1340,7 +1355,7 @@
       box.classList.add('is-loading');
       if (label) label.textContent = 'Preparing photo…';
       try {
-        const data = await prepareImageUpload(file);
+        const data = await prepareImageUpload(file, options.kind || 'review');
         holder.data = data;
         holder.name = file.name || 'photo.jpg';
         sync();
@@ -1448,7 +1463,7 @@
       try {
         for (const file of accepted) {
           try {
-            const data = await prepareImageUpload(file);
+            const data = await prepareImageUpload(file, options.kind || 'custom');
             items.push({ data, name: file.name || `photo-${items.length + 1}.jpg` });
             added += 1;
           } catch (error) {
@@ -1640,47 +1655,11 @@
       engraving: $('#crEngraving').value.trim(),
       details,
       images: photos,
+      website: ($('#crWebsite') && $('#crWebsite').value) || '',
     };
 
-    if (STATIC_MODE) {
-      const lines = [
-        'Hello Sang e Noor!',
-        "I'd like a custom piece made.",
-        `Name: ${name}`,
-        phone ? `Phone: ${phone}` : '',
-        email ? `Email: ${email}` : '',
-        `Jewellery type: ${pieceType}`,
-        style ? `Design style: ${style}` : '',
-        occasion ? `Occasion: ${occasion}` : '',
-        payload.neededBy ? `Needed by: ${payload.neededBy}` : '',
-        payload.size ? `Size / measurements: ${payload.size}` : '',
-        payload.engraving ? `Engraving: ${payload.engraving}` : '',
-        `Details: ${details}`,
-        `Reference photos: ${photos.length} (I will attach them in this chat)`,
-      ].filter(Boolean);
-      if (!openWhatsAppDraft(lines.join('\n'))) {
-        showCustomError('We could not open WhatsApp. Please allow pop-ups for this page, or message us directly on WhatsApp.');
-        return;
-      }
-      let savedPhotos = 0;
-      photos.forEach((photo, index) => {
-        if (saveDataUrlPhoto(photo, `Sang-e-Noor-Custom-Reference-${index + 1}`)) savedPhotos += 1;
-      });
-      el.customForm.reset();
-      $$('.invalid', el.customForm).forEach((node) => node.classList.remove('invalid'));
-      resetCustomOtherFields();
-      picker.clear();
-      el.customError.hidden = true;
-      setFormSuccess(
-        el.customSuccess,
-        'WhatsApp is opening with your custom piece request.',
-        savedPhotos
-          ? 'Your reference photo(s) were saved to Downloads. Attach them in the WhatsApp chat, then tap Send to reach our studio.'
-          : 'Tap Send in the WhatsApp chat, and attach your reference photo(s) with the paperclip icon before sending.'
-      );
-      el.customSuccess.hidden = false;
-      showToast('Opening WhatsApp with your custom piece request…');
-      el.customSuccess.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    if (!LIVE_API_READY) {
+      showCustomError('Sending a custom piece request is not available right now. Please try again shortly.');
       return;
     }
 
@@ -1691,7 +1670,7 @@
     el.customSubmit.disabled = true;
 
     try {
-      const response = await fetch('/api/custom-requests', {
+      const response = await fetch(apiUrl('/api/custom-requests'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify(payload),
@@ -1704,6 +1683,11 @@
       resetCustomOtherFields();
       picker.clear();
       el.customError.hidden = true;
+      setFormSuccess(
+        el.customSuccess,
+        'Custom piece request received — thank you!',
+        'Our studio will review your reference photos and every choice you made, then get back to you within one working day. There is no need to send it on WhatsApp.'
+      );
       el.customSuccess.hidden = false;
       showToast('Custom piece request sent — thank you!');
       el.customSuccess.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -2306,6 +2290,7 @@
     updateRatingUI();
 
     state.reviewPicker = createImagePicker({
+      kind: 'review',
       input: '#rvImageInput',
       box: '#rvUploadBox',
       preview: '#rvPreview',
@@ -2337,6 +2322,7 @@
 
     // Custom piece request
     state.customPicker = createMultiImagePicker({
+      kind: 'custom',
       input: '#crImageInput',
       box: '#crUploadBox',
       previews: '#crPreviews',

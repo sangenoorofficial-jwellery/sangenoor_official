@@ -5,15 +5,19 @@
  *
  *   node tools/build-pages.js
  *       Refreshes the ready-to-publish files at the project root:
- *       index.html, 404.html, admin.html, catalog.js, catalog.json, uploads/.
+ *       index.html, 404.html, admin.html, inbox.html, catalog.js,
+ *       catalog.json, uploads/.
  *
  *   node tools/build-pages.js --out dist
- *       Assembles a clean deployment folder from the committed Pages files
- *       and the public website assets (no server, data/ or private uploads).
+ *       Assembles a clean deployment folder from the committed Pages files,
+ *       the public website assets and the serverless inbox API (no local
+ *       server, data/ or private uploads).
  *
- * GitHub Pages is static hosting: the public storefront works there, while
- * Owner Studio and server-side saving of messages/photos stay on the local
- * Node.js server (the static forms open a WhatsApp draft instead).
+ * The storefront on GitHub Pages and Vercel is static. Order details, reviews
+ * and custom-piece requests are sent to the live inbox API on Vercel
+ * (https://sangenoor-official.vercel.app), which saves them privately in
+ * Vercel Blob and notifies the owner. Owner Studio (adding pieces, photos and
+ * settings) still runs on the local Node.js server.
  */
 
 const fs = require('node:fs');
@@ -21,7 +25,9 @@ const path = require('node:path');
 
 const ROOT = path.resolve(__dirname, '..');
 const PUBLIC_DIR = path.join(ROOT, 'public');
-const PAGE_FILES = ['index.html', '404.html', 'admin.html', 'catalog.js', 'catalog.json', '.nojekyll'];
+const PAGE_FILES = ['index.html', '404.html', 'admin.html', 'inbox.html', 'catalog.js', 'catalog.json', '.nojekyll'];
+// Public address of the live inbox API (also the Vercel production site).
+const LIVE_API_BASE = 'https://sangenoor-official.vercel.app';
 
 function fail(message) {
   console.error(`Pages build failed: ${message}`);
@@ -53,7 +59,7 @@ function staticIndexHtml() {
 
   html = html.replace(
     '<html lang="en">',
-    '<html lang="en" data-zn-mode="static" data-zn-asset-base="public/images/" data-zn-upload-base="uploads/">'
+    `<html lang="en" data-zn-mode="static" data-zn-asset-base="public/images/" data-zn-upload-base="uploads/" data-zn-api-base="${LIVE_API_BASE}">`
   );
   if (!html.includes('data-zn-mode="static"')) fail('could not mark public/index.html as static');
 
@@ -85,6 +91,15 @@ function staticNotFoundHtml() {
 
   const leftover = html.match(/(?:href|src)="\/[^"]*"/);
   if (leftover) fail(`static 404.html still has a root-only link: ${leftover[0]}`);
+  return html;
+}
+
+function staticInboxHtml() {
+  const templatePath = path.join(ROOT, 'tools', 'inbox-template.html');
+  if (!fs.existsSync(templatePath)) fail('tools/inbox-template.html was not found.');
+  let html = readUtf8(templatePath);
+  if (!html.includes('__API_BASE__')) fail('inbox-template.html is missing the __API_BASE__ placeholder');
+  html = html.replaceAll('__API_BASE__', LIVE_API_BASE);
   return html;
 }
 
@@ -126,11 +141,12 @@ function staticAdminHtml() {
     <img class="mark" src="public/images/brand/logo.png" alt="" width="713" height="619">
     <p class="eyebrow">Owner Studio &middot; Local access</p>
     <h1>Owner Studio lives<br><em>on your computer.</em></h1>
-    <p>This public showcase is hosted on GitHub Pages, which can only serve the storefront. Adding pieces, uploading photos, reading client messages and changing settings need the private local studio server.</p>
+    <p>This public showcase is hosted on GitHub Pages, which can only serve the storefront. Adding pieces, uploading photos and changing settings need the private local studio server.</p>
+    <p>Orders, reviews and custom-piece requests sent from the live website are waiting in the <a href="inbox.html" style="display:inline;padding:0;border:0;border-radius:0;background:none;color:#8e6537;font-size:inherit;letter-spacing:0;text-transform:none;text-decoration:underline">Owner Inbox</a>.</p>
     <p>On the studio computer, open <code>start.bat</code>, then visit <code>http://sangenoor4173/admin</code>.</p>
     <div class="actions">
       <a class="primary" href="./">Back to the Boutique</a>
-      <a class="secondary" href="./#contact">Contact the Studio</a>
+      <a class="secondary" href="inbox.html">Open Owner Inbox</a>
     </div>
   </main>
 </body>
@@ -199,6 +215,7 @@ function buildRootSnapshot() {
   writeUtf8(path.join(ROOT, 'index.html'), staticIndexHtml());
   writeUtf8(path.join(ROOT, '404.html'), staticNotFoundHtml());
   writeUtf8(path.join(ROOT, 'admin.html'), staticAdminHtml());
+  writeUtf8(path.join(ROOT, 'inbox.html'), staticInboxHtml());
   writeUtf8(path.join(ROOT, '.nojekyll'), '');
 
   const stats = {
@@ -209,7 +226,7 @@ function buildRootSnapshot() {
   };
   console.log(`Pages snapshot ready at ${ROOT}`);
   console.log(`  Pieces: ${stats.products} | Categories: ${stats.categories} | Reviews: ${stats.reviews} | Public uploads copied: ${stats.publicUploads}`);
-  console.log('  Files: index.html, 404.html, admin.html, catalog.js, catalog.json, uploads/, .nojekyll');
+  console.log('  Files: index.html, 404.html, admin.html, inbox.html, catalog.js, catalog.json, uploads/, .nojekyll');
 }
 
 function buildArtifact(outDir) {
@@ -233,7 +250,7 @@ function buildArtifact(outDir) {
 
   // Only public storefront assets are published. Studio pages, admin scripts,
   // raw public/uploads (which may contain private cr-* reference photos),
-  // data/, server code and backups are deliberately left out.
+  // data/, local server code and backups are deliberately left out.
   copyDir(path.join(PUBLIC_DIR, 'css'), path.join(target, 'public', 'css'), new Set(['admin.css']));
   copyDir(path.join(PUBLIC_DIR, 'js'), path.join(target, 'public', 'js'), new Set(['admin.js']));
   copyDir(path.join(PUBLIC_DIR, 'fonts'), path.join(target, 'public', 'fonts'));
@@ -241,6 +258,12 @@ function buildArtifact(outDir) {
   for (const file of ['favicon.png', 'apple-touch-icon.png']) {
     fs.copyFileSync(path.join(PUBLIC_DIR, file), path.join(target, 'public', file));
   }
+
+  // Vercel serverless inbox API: the functions in api/ and their shared helper
+  // in lib/live/ are copied so a dist deployment has the same /api routes as
+  // the GitHub-connected project. They hold no secrets (env vars only).
+  copyDir(path.join(ROOT, 'api'), path.join(target, 'api'));
+  copyDir(path.join(ROOT, 'lib', 'live'), path.join(target, 'lib', 'live'));
 
   console.log(`GitHub Pages artifact ready at ${target}`);
 }

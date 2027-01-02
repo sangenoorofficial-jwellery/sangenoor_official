@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Owner Inbox &mdash; Sang e Noor</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#143a32">
+  <link rel="icon" href="public/favicon.png" type="image/png">
+  <style>
+    :root {
+      --ink: #1d1712;
+      --muted: #78695b;
+      --cream: #fbf7f0;
+      --paper: #fffdf9;
+      --line: rgba(29, 23, 18, 0.12);
+      --gold: #b08655;
+      --green: #143a32;
+      --green-soft: rgba(20, 58, 50, 0.08);
+      --danger: #a13d32;
+      --shadow: 0 16px 44px rgba(29, 23, 18, 0.08);
+    }
+    * { box-sizing: border-box; }
+    html { color-scheme: light; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Jost', 'Segoe UI', Arial, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(820px 520px at 88% -8%, rgba(216, 185, 141, 0.36), transparent 62%),
+        linear-gradient(140deg, #f9f4eb 0%, #f1e8da 100%);
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input { font: inherit; }
+    [hidden] { display: none !important; }
+
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      max-width: 1180px; margin: 0 auto; padding: 22px 22px 0;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+    .brand img { width: 42px; height: 42px; border-radius: 12px; object-fit: cover; object-position: center; background: #080808; box-shadow: 0 8px 18px rgba(29, 23, 18, 0.18); }
+    .brand span { display: flex; flex-direction: column; line-height: 1.15; }
+    .brand strong { font-family: Georgia, 'Times New Roman', serif; font-size: 1.22rem; font-weight: 500; letter-spacing: 0.01em; }
+    .brand small { margin-top: 3px; color: var(--muted); font-size: 0.64rem; letter-spacing: 0.22em; text-transform: uppercase; }
+    .topbar a.visit { color: var(--muted); font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid transparent; padding-bottom: 3px; transition: color 0.2s, border-color 0.2s; }
+    .topbar a.visit:hover { color: var(--ink); border-color: var(--ink); }
+
+    /* Login */
+    .login-wrap { display: flex; align-items: center; justify-content: center; padding: 7vh 20px 40px; }
+    .login-card {
+      width: min(430px, 100%); background: var(--paper); border: 1px solid var(--line);
+      border-radius: 26px; padding: 38px 34px 34px; box-shadow: var(--shadow); text-align: center;
+    }
+    .login-card .mark { width: 66px; height: 66px; margin: 0 auto 20px; display: block; border-radius: 17px; object-fit: cover; object-position: center; background: #080808; box-shadow: 0 12px 26px rgba(29, 23, 18, 0.2); }
+    .eyebrow { margin: 0 0 10px; color: #8e6537; font-size: 0.66rem; font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase; }
+    .login-card h1 { margin: 0 0 10px; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(2.1rem, 7vw, 2.8rem); font-weight: 500; line-height: 1.05; }
+    .login-card h1 em { color: #8e6537; font-style: italic; }
+    .login-card p.lead { margin: 0 auto 24px; max-width: 320px; color: var(--muted); font-size: 0.92rem; line-height: 1.65; }
+    .field { text-align: left; }
+    .field label { display: block; margin-bottom: 7px; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+    .field input {
+      width: 100%; padding: 14px 16px; border-radius: 13px; border: 1px solid var(--line);
+      background: #fff; color: var(--ink); font-size: 0.98rem; outline: none; letter-spacing: 0.04em;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .field input:focus { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(176, 134, 85, 0.16); }
+    .error { margin: 14px 0 0; padding: 11px 14px; border-radius: 11px; background: rgba(161, 61, 50, 0.09); color: var(--danger); font-size: 0.86rem; line-height: 1.5; text-align: left; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 22px; border-radius: 999px; border: 1px solid transparent; cursor: pointer;
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase;
+      text-decoration: none; transition: transform 0.2s, background 0.2s, color 0.2s, border-color 0.2s, opacity 0.2s;
+      background: transparent; color: var(--ink);
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.55; cursor: default; transform: none; }
+    .btn-primary { background: var(--ink); border-color: var(--ink); color: #fcf9f4; }
+    .btn-primary:hover { background: #8e6537; border-color: #8e6537; }
+    .btn-green { background: var(--green); border-color: var(--green); color: #f6f2e9; }
+    .btn-green:hover { background: #1d5145; border-color: #1d5145; }
+    .btn-outline { border-color: rgba(29, 23, 18, 0.24); }
+    .btn-outline:hover { background: var(--ink); border-color: var(--ink); color: #fcf9f4; }
+    .btn-danger { border-color: rgba(161, 61, 50, 0.3); color: var(--danger); }
+    .btn-danger:hover { background: var(--danger); border-color: var(--danger); color: #fff; }
+    .btn-block { width: 100%; margin-top: 20px; padding: 15px 22px; }
+    .btn-sm { padding: 9px 16px; font-size: 0.64rem; letter-spacing: 0.12em; }
+
+    /* App */
+    main.app { max-width: 1180px; margin: 0 auto; padding: 28px 22px 70px; }
+    .app-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px; margin: 8px 0 22px; }
+    .app-head h1 { margin: 0 0 6px; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(2.2rem, 6vw, 3.3rem); font-weight: 500; line-height: 1; letter-spacing: -0.01em; }
+    .app-head h1 em { color: #8e6537; font-style: italic; }
+    .app-head p.sub { margin: 0; color: var(--muted); font-size: 0.9rem; }
+    .head-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 22px; }
+    .stat { background: rgba(255, 253, 249, 0.78); border: 1px solid var(--line); border-radius: 18px; padding: 15px 17px; }
+    .stat small { display: block; margin-bottom: 4px; color: var(--muted); font-size: 0.64rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; }
+    .stat strong { font-family: Georgia, 'Times New Roman', serif; font-size: 1.75rem; font-weight: 500; line-height: 1; }
+    .stat span.hint { margin-left: 6px; color: #8e6537; font-size: 0.74rem; letter-spacing: 0.02em; }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .tab {
+      display: inline-flex; align-items: center; gap: 8px; padding: 10px 17px; border-radius: 999px;
+      border: 1px solid var(--line); background: rgba(255, 253, 249, 0.62); color: var(--muted);
+      cursor: pointer; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+    .tab:hover { color: var(--ink); border-color: rgba(29, 23, 18, 0.3); }
+    .tab.is-active { background: var(--ink); border-color: var(--ink); color: #fcf9f4; }
+    .tab .count { display: inline-flex; align-items: center; justify-content: center; min-width: 21px; height: 21px; padding: 0 6px; border-radius: 999px; background: rgba(29, 23, 18, 0.09); color: inherit; font-size: 0.68rem; letter-spacing: 0; }
+    .tab.is-active .count { background: rgba(252, 249, 244, 0.18); }
+    .tab .count.new { background: #b08655; color: #fff; }
+
+    .notice { margin: 0 0 16px; padding: 12px 16px; border-radius: 14px; background: rgba(161, 61, 50, 0.09); color: var(--danger); font-size: 0.88rem; line-height: 1.5; }
+
+    .list { display: grid; gap: 16px; }
+    .empty { text-align: center; padding: 56px 22px; border: 1px dashed rgba(29, 23, 18, 0.2); border-radius: 22px; color: var(--muted); background: rgba(255, 253, 249, 0.5); }
+    .empty strong { display: block; margin-bottom: 8px; font-family: Georgia, 'Times New Roman', serif; font-size: 1.5rem; font-weight: 500; color: var(--ink); }
+    .empty p { margin: 0 auto; max-width: 380px; font-size: 0.9rem; line-height: 1.65; }
+
+    .card {
+      background: var(--paper); border: 1px solid var(--line); border-radius: 22px; padding: 22px 22px 18px;
+      box-shadow: 0 8px 26px rgba(29, 23, 18, 0.05);
+    }
+    .card.is-new { border-left: 4px solid #b08655; }
+    .card.is-handled { opacity: 0.82; }
+    .card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .card-title { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
+    .card-title h2 { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: 1.45rem; font-weight: 500; line-height: 1.15; }
+    .pill { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; font-size: 0.62rem; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; white-space: nowrap; }
+    .pill-order { background: var(--green-soft); color: var(--green); }
+    .pill-enquiry { background: rgba(176, 134, 85, 0.16); color: #7c5a30; }
+    .pill-review { background: rgba(176, 134, 85, 0.16); color: #7c5a30; }
+    .pill-request { background: rgba(20, 58, 50, 0.08); color: var(--green); }
+    .pill-new { background: var(--gold); color: #fff; }
+    .pill-handled { background: rgba(29, 23, 18, 0.08); color: var(--muted); }
+    .card-time { color: var(--muted); font-size: 0.78rem; white-space: nowrap; }
+
+    .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px 22px; margin: 0 0 14px; padding: 14px 16px; border-radius: 14px; background: rgba(241, 232, 218, 0.46); }
+    .fact { min-width: 0; }
+    .fact small { display: block; margin-bottom: 2px; color: var(--muted); font-size: 0.62rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
+    .fact span, .fact a { display: block; font-size: 0.92rem; line-height: 1.45; color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
+    .fact a:hover { color: #8e6537; text-decoration: underline; }
+    .fact strong { font-weight: 600; }
+
+    .message { margin: 0 0 14px; padding: 14px 16px; border-left: 2px solid var(--gold); background: rgba(255, 255, 255, 0.6); border-radius: 0 12px 12px 0; font-size: 0.94rem; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .message-label { display: block; margin-bottom: 5px; color: var(--muted); font-size: 0.62rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
+    .stars { color: #c79a5d; letter-spacing: 0.12em; font-size: 0.95rem; }
+    .stars .off { color: rgba(29, 23, 18, 0.16); }
+
+    .media-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 4px 0 14px; }
+    .media-row a, .media-row figure { display: block; margin: 0; width: 104px; height: 122px; border-radius: 13px; overflow: hidden; border: 1px solid var(--line); background: #efe7da; }
+    .media-row img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .media-row figure.pending img { opacity: 0; }
+
+    .card-actions { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px; }
+
+    .loading { padding: 40px 20px; text-align: center; color: var(--muted); font-size: 0.9rem; }
+
+    @media (max-width: 720px) {
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .topbar { padding-top: 16px; }
+      main.app { padding-top: 20px; }
+      .card { padding: 18px 16px 15px; }
+      .login-card { padding: 30px 22px 26px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./">
+      <img src="public/images/brand/logo.png" alt="" width="713" height="619">
+      <span>
+        <strong>Sang e Noor</strong>
+        <small>Owner Inbox</small>
+      </span>
+    </a>
+    <a class="visit" href="./">Back to website</a>
+  </header>
+
+  <!-- Access key view -->
+  <section class="login-wrap" id="loginView" hidden>
+    <div class="login-card">
+      <img class="mark" src="public/images/brand/logo.png" alt="" width="713" height="619">
+      <p class="eyebrow">Live website inbox</p>
+      <h1>Orders, reviews &amp;<br><em>custom requests.</em></h1>
+      <p class="lead">Everything clients send from the website arrives here. Enter your private inbox access key to open it.</p>
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="accessKey">Inbox access key</label>
+          <input id="accessKey" name="accessKey" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Paste your inbox access key" required>
+        </div>
+        <p class="error" id="loginError" role="alert" hidden></p>
+        <button class="btn btn-primary btn-block" id="loginSubmit" type="submit">Open Inbox</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Inbox view -->
+  <main class="app" id="appView" hidden>
+    <div class="app-head">
+      <div>
+        <p class="eyebrow">Live website inbox</p>
+        <h1>Studio <em>inbox.</em></h1>
+        <p class="sub" id="syncNote">Loading the latest messages…</p>
+      </div>
+      <div class="head-actions">
+        <button class="btn btn-outline btn-sm" id="refreshBtn" type="button">Refresh</button>
+        <button class="btn btn-outline btn-sm" id="lockBtn" type="button">Lock</button>
+      </div>
+    </div>
+
+    <div class="stats" id="stats"></div>
+
+    <div class="tabs" id="tabs" role="tablist" aria-label="Inbox sections">
+      <button class="tab is-active" type="button" role="tab" data-tab="orders" aria-selected="true">Orders &amp; enquiries <span class="count" id="count-orders">0</span></button>
+      <button class="tab" type="button" role="tab" data-tab="reviews" aria-selected="false">Client reviews <span class="count" id="count-reviews">0</span></button>
+      <button class="tab" type="button" role="tab" data-tab="requests" aria-selected="false">Custom requests <span class="count" id="count-requests">0</span></button>
+    </div>
+
+    <p class="notice" id="notice" role="alert" hidden></p>
+    <div class="list" id="list" aria-live="polite"></div>
+  </main>
+
+  <script>
+  (function () {
+    'use strict';
+
+    var API_BASE = 'https://sangenoor-official.vercel.app';
+    var STORE_KEY = 'znInboxKey';
+    var state = { key: '', data: null, tab: 'orders', busy: false, media: {} };
+
+    var $ = function (selector, root) { return (root || document).querySelector(selector); };
+    var ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+    var esc = function (value) { return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) { return ESC[ch]; }); };
+
+    var dateFmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+    var moneyFmt = new Intl.NumberFormat('en-PK', { maximumFractionDigits: 0 });
+    var fmtDate = function (value) { var d = new Date(value); return isNaN(d.getTime()) ? '' : dateFmt.format(d); };
+    var fmtPKR = function (value) { var n = Number(value) || 0; return n > 0 ? 'PKR ' + moneyFmt.format(Math.round(n)) : ''; };
+    var digits = function (value) { return String(value || '').replace(/[^0-9]/g, ''); };
+
+    function show(node, visible) { if (node) node.hidden = !visible; }
+    function notice(message) {
+      var node = $('#notice');
+      if (!node) return;
+      node.textContent = message || '';
+      show(node, Boolean(message));
+    }
+
+    try { state.key = window.sessionStorage.getItem(STORE_KEY) || ''; } catch (e) { state.key = ''; }
+
+    async function api(path, options) {
+      options = options || {};
+      var headers = Object.assign({ Accept: 'application/json' }, options.headers || {});
+      if (state.key) headers.Authorization = 'Bearer ' + state.key;
+      var response;
+      try {
+        response = await fetch(API_BASE + path, Object.assign({}, options, { headers: headers, cache: 'no-store' }));
+      } catch (e) {
+        throw new Error('Could not reach the live inbox. Please check your internet connection and try again.');
+      }
+      var payload = {};
+      try { payload = await response.json(); } catch (e) { payload = {}; }
+      if (!response.ok) {
+        var error = new Error(payload.error || ('Request failed (' + response.status + ').'));
+        error.status = response.status;
+        throw error;
+      }
+      return payload;
+    }
+
+    function showLogin(message) {
+      show($('#appView'), false);
+      show($('#loginView'), true);
+      if (message) {
+        $('#loginError').textContent = message;
+        show($('#loginError'), true);
+      } else {
+        show($('#loginError'), false);
+      }
+      var input = $('#accessKey');
+      if (input) { input.value = ''; setTimeout(function () { try { input.focus(); } catch (e) {} }, 40); }
+    }
+
+    function showApp() {
+      show($('#loginView'), false);
+      show($('#appView'), true);
+    }
+
+    async function load(silent) {
+      if (!state.key || state.busy) return;
+      state.busy = true;
+      if (!silent) notice('');
+      if (!state.data) {
+        $('#list').innerHTML = '<div class="loading">Opening your inbox…</div>';
+        showApp();
+      }
+      try {
+        var data = await api('/api/admin-inbox');
+        state.data = data;
+        revokeMedia();
+        renderAll();
+        $('#syncNote').textContent = 'Updated ' + fmtDate(data.serverTime || new Date().toISOString());
+      } catch (error) {
+        if (error.status === 401) {
+          try { window.sessionStorage.removeItem(STORE_KEY); } catch (e) {}
+          state.key = '';
+          state.data = null;
+          showLogin(error.message || 'That inbox access key was not accepted.');
+        } else if (state.data) {
+          notice(error.message || 'Could not refresh the inbox.');
+        } else {
+          showLogin(error.message || 'Could not open the inbox.');
+        }
+      } finally {
+        state.busy = false;
+      }
+    }
+
+    function revokeMedia() {
+      Object.keys(state.media).forEach(function (key) {
+        try { URL.revokeObjectURL(state.media[key]); } catch (e) {}
+      });
+      state.media = {};
+    }
+
+    function countBadge(id, entry) {
+      var node = $('#' + id);
+      if (!node) return;
+      var total = entry && entry.total ? entry.total : 0;
+      var fresh = entry && entry.new ? entry.new : 0;
+      node.textContent = String(total);
+      if (fresh > 0) node.classList.add('new');
+      else node.classList.remove('new');
+      node.title = fresh > 0 ? fresh + ' new' : '';
+    }
+
+    function renderCounts() {
+      var counts = (state.data && state.data.counts) || {};
+      countBadge('count-orders', counts.orders);
+      countBadge('count-reviews', counts.reviews);
+      countBadge('count-requests', counts.requests);
+
+      var orders = counts.orders || { total: 0, new: 0 };
+      var reviews = counts.reviews || { total: 0, new: 0 };
+      var requests = counts.requests || { total: 0, new: 0 };
+      $('#stats').innerHTML =
+        '<div class="stat"><small>New orders &amp; enquiries</small><strong>' + esc(orders.new) + '</strong><span class="hint">of ' + esc(orders.total) + ' total</span></div>' +
+        '<div class="stat"><small>New reviews</small><strong>' + esc(reviews.new) + '</strong><span class="hint">of ' + esc(reviews.total) + ' total</span></div>' +
+        '<div class="stat"><small>New custom requests</small><strong>' + esc(requests.new) + '</strong><span class="hint">of ' + esc(requests.total) + ' total</span></div>' +
+        '<div class="stat"><small>Waiting for a reply</small><strong>' + esc(orders.new + reviews.new + requests.new) + '</strong><span class="hint">across the inbox</span></div>';
+    }
+
+    function fact(label, value) {
+      if (value === null || value === undefined || value === '') return '';
+      return '<div class="fact"><small>' + esc(label) + '</small><span>' + value + '</span></div>';
+    }
+
+    function contactFacts(item) {
+      var html = '';
+      html += fact('Name', '<strong>' + esc(item.name || '') + '</strong>');
+      if (item.phone) {
+        var d = digits(item.phone);
+        html += fact('Phone / WhatsApp', /^[0-9+()\s-]{7,30}$/.test(item.phone) && d.length >= 7 ? '<a href="tel:+' + esc(d.replace(/^0+/, '')) + '">' + esc(item.phone) + '</a>' : esc(item.phone));
+      }
+      if (item.email) {
+        html += fact('Email', /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(item.email) ? '<a href="mailto:' + esc(item.email) + '">' + esc(item.email) + '</a>' : esc(item.email));
+      }
+      return html;
+    }
+
+    function statusPill(item) {
+      var handled = item.status === 'handled';
+      return '<span class="pill ' + (handled ? 'pill-handled' : 'pill-new') + '">' + (handled ? 'Handled' : 'New') + '</span>';
+    }
+
+    function actionButtons(type, id, handled) {
+      return '<div class="card-actions">' +
+        '<button class="btn btn-sm ' + (handled ? 'btn-outline' : 'btn-green') + '" type="button" data-action="status" data-type="' + esc(type) + '" data-id="' + esc(id) + '" data-status="' + (handled ? 'new' : 'handled') + '">' + (handled ? 'Mark as new' : 'Mark as handled') + '</button>' +
+        '<button class="btn btn-sm btn-danger" type="button" data-action="delete" data-type="' + esc(type) + '" data-id="' + esc(id) + '">Delete</button>' +
+        '</div>';
+    }
+
+    function orderCard(item) {
+      var handled = item.status === 'handled';
+      var isOrder = Boolean(item.productName) || /order/i.test(item.interest || '');
+      var title = item.productName ? item.productName : (item.interest || 'Client enquiry');
+      var facts = contactFacts(item);
+      if (item.interest) facts += fact('Interested in', esc(item.interest));
+      if (item.productSku) facts += fact('SKU', esc(item.productSku));
+      if (item.quantity) facts += fact('Quantity', esc(item.quantity));
+      if (item.unitPrice) facts += fact('Price per piece', esc(fmtPKR(item.unitPrice)));
+      if (item.totalPrice) facts += fact('Order total', '<strong>' + esc(fmtPKR(item.totalPrice)) + '</strong>');
+      return '<article class="card ' + (handled ? 'is-handled' : 'is-new') + '">' +
+        '<div class="card-head"><div class="card-title"><h2>' + esc(title) + '</h2>' +
+        '<span class="pill ' + (isOrder ? 'pill-order' : 'pill-enquiry') + '">' + (isOrder ? 'Order details' : 'Enquiry') + '</span>' + statusPill(item) + '</div>' +
+        '<span class="card-time">' + esc(fmtDate(item.createdAt)) + '</span></div>' +
+        '<div class="facts">' + facts + '</div>' +
+        '<div class="message"><span class="message-label">Message</span>' + esc(item.message || '') + '</div>' +
+        actionButtons('order', item.id, handled) + '</article>';
+    }
+
+    function starRow(rating) {
+      var value = Math.max(1, Math.min(5, Math.round(Number(rating) || 5)));
+      var out = '';
+      for (var i = 1; i <= 5; i += 1) out += '<span' + (i <= value ? '' : ' class="off"') + '>★</span>';
+      return '<span class="stars" aria-label="' + value + ' out of 5 stars">' + out + '</span> <strong>' + value + '.0</strong>';
+    }
+
+    function reviewCard(item) {
+      var handled = item.status === 'handled';
+      var facts = fact('Name', '<strong>' + esc(item.name || '') + '</strong>');
+      if (item.city) facts += fact('City', esc(item.city));
+      facts += fact('Rating', starRow(item.rating));
+      var media = '';
+      if (item.imagePath) {
+        media = '<div class="media-row"><figure class="pending" data-media="' + esc(item.imagePath) + '" data-kind="public"><img alt="Review photo" src="' + esc(API_BASE + '/api/review-image?path=' + encodeURIComponent(item.imagePath)) + '"></figure></div>';
+      }
+      return '<article class="card ' + (handled ? 'is-handled' : 'is-new') + '">' +
+        '<div class="card-head"><div class="card-title"><h2>Client review</h2>' +
+        '<span class="pill pill-review">' + esc(item.rating) + '-star review</span>' + statusPill(item) + '</div>' +
+        '<span class="card-time">' + esc(fmtDate(item.createdAt)) + '</span></div>' +
+        '<div class="facts">' + facts + '</div>' +
+        '<div class="message"><span class="message-label">Review</span>' + esc(item.text || '') + '</div>' +
+        media + actionButtons('review', item.id, handled) + '</article>';
+    }
+
+    function requestCard(item) {
+      var handled = item.status === 'handled';
+      var facts = contactFacts(item);
+      if (item.pieceType) facts += fact('Jewellery type', esc(item.pieceType));
+      if (item.style) facts += fact('Design style', esc(item.style));
+      if (item.occasion) facts += fact('Occasion', esc(item.occasion));
+      if (item.neededBy) facts += fact('Needed by', esc(item.neededBy));
+      if (item.size) facts += fact('Size / measurements', esc(item.size));
+      if (item.engraving) facts += fact('Engraving', esc(item.engraving));
+      var images = Array.isArray(item.images) ? item.images : [];
+      var media = '';
+      if (images.length) {
+        media = '<div class="media-row">' + images.map(function (path, index) {
+          return '<figure class="pending" data-media="' + esc(path) + '" data-kind="private"><img alt="Reference photo ' + (index + 1) + '"></figure>';
+        }).join('') + '</div>';
+      }
+      return '<article class="card ' + (handled ? 'is-handled' : 'is-new') + '">' +
+        '<div class="card-head"><div class="card-title"><h2>' + esc(item.pieceType || 'Custom piece') + '</h2>' +
+        '<span class="pill pill-request">Custom request</span>' + statusPill(item) + '</div>' +
+        '<span class="card-time">' + esc(fmtDate(item.createdAt)) + '</span></div>' +
+        '<div class="facts">' + facts + '</div>' +
+        '<div class="message"><span class="message-label">Details</span>' + esc(item.details || '') + '</div>' +
+        media + actionButtons('request', item.id, handled) + '</article>';
+    }
+
+    function renderList() {
+      var data = state.data || {};
+      var items = state.tab === 'orders' ? (data.orders || []) : state.tab === 'reviews' ? (data.reviews || []) : (data.requests || []);
+      var list = $('#list');
+      if (!items.length) {
+        var copy = state.tab === 'orders'
+          ? 'Order details and enquiries sent from the website will appear here.'
+          : state.tab === 'reviews'
+            ? 'Reviews posted on the website will appear here.'
+            : 'Custom piece requests with their reference photos will appear here.';
+        list.innerHTML = '<div class="empty"><strong>Nothing here yet</strong><p>' + copy + '</p></div>';
+        return;
+      }
+      list.innerHTML = items.map(function (item) {
+        return state.tab === 'orders' ? orderCard(item) : state.tab === 'reviews' ? reviewCard(item) : requestCard(item);
+      }).join('');
+      loadProtectedMedia();
+    }
+
+    function loadProtectedMedia() {
+      var nodes = Array.prototype.slice.call(document.querySelectorAll('[data-media][data-kind="private"]'));
+      nodes.forEach(function (node) {
+        var path = node.getAttribute('data-media');
+        var img = node.querySelector('img');
+        if (!path || !img) return;
+        if (state.media[path]) { img.src = state.media[path]; node.classList.remove('pending'); return; }
+        fetch(API_BASE + '/api/admin-media?path=' + encodeURIComponent(path), { headers: { Authorization: 'Bearer ' + state.key }, cache: 'no-store' })
+          .then(function (response) { if (!response.ok) throw new Error('media'); return response.blob(); })
+          .then(function (blob) {
+            var url = URL.createObjectURL(blob);
+            state.media[path] = url;
+            if (document.body.contains(node)) { img.src = url; node.classList.remove('pending'); }
+          })
+          .catch(function () { node.classList.remove('pending'); img.alt = 'Photo could not be loaded'; });
+      });
+      // Public review photos: mark as loaded once the image renders.
+      Array.prototype.slice.call(document.querySelectorAll('[data-media][data-kind="public"] img')).forEach(function (img) {
+        var figure = img.closest('figure');
+        img.addEventListener('load', function () { if (figure) figure.classList.remove('pending'); });
+        img.addEventListener('error', function () { if (figure) figure.classList.remove('pending'); });
+      });
+    }
+
+    function renderAll() {
+      renderCounts();
+      renderList();
+    }
+
+    function setTab(tab) {
+      if (!tab) return;
+      state.tab = tab;
+      Array.prototype.slice.call(document.querySelectorAll('.tab')).forEach(function (button) {
+        var active = button.getAttribute('data-tab') === tab;
+        button.classList.toggle('is-active', active);
+        button.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      renderList();
+    }
+
+    async function handleAction(button) {
+      var action = button.getAttribute('data-action');
+      var type = button.getAttribute('data-type');
+      var id = button.getAttribute('data-id');
+      if (!action || !type || !id) return;
+      if (action === 'delete') {
+        if (!window.confirm('Delete this item permanently? This cannot be undone.')) return;
+      }
+      button.disabled = true;
+      notice('');
+      try {
+        if (action === 'status') {
+          await api('/api/admin-inbox', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'set-status', type: type, id: id, status: button.getAttribute('data-status') }),
+          });
+        } else if (action === 'delete') {
+          await api('/api/admin-inbox', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'delete', type: type, id: id }),
+          });
+        }
+        await load(true);
+      } catch (error) {
+        notice(error.message || 'That action could not be completed. Please try again.');
+        button.disabled = false;
+      }
+    }
+
+    function bind() {
+      $('#loginForm').addEventListener('submit', function (event) {
+        event.preventDefault();
+        var input = $('#accessKey');
+        var value = input.value.trim();
+        if (!value) {
+          $('#loginError').textContent = 'Please enter your inbox access key.';
+          show($('#loginError'), true);
+          input.focus();
+          return;
+        }
+        state.key = value;
+        state.data = null;
+        show($('#loginError'), false);
+        var button = $('#loginSubmit');
+        button.disabled = true;
+        api('/api/admin-inbox')
+          .then(function (data) {
+            try { window.sessionStorage.setItem(STORE_KEY, value); } catch (e) {}
+            state.data = data;
+            showApp();
+            renderAll();
+            $('#syncNote').textContent = 'Updated ' + fmtDate(data.serverTime || new Date().toISOString());
+          })
+          .catch(function (error) {
+            state.key = '';
+            if (error.status === 401 || error.status === 503) {
+              $('#loginError').textContent = error.message || 'That inbox access key was not accepted.';
+              show($('#loginError'), true);
+            } else {
+              $('#loginError').textContent = error.message || 'Could not open the inbox. Please try again.';
+              show($('#loginError'), true);
+            }
+          })
+          .then(function () { button.disabled = false; });
+      });
+
+      $('#refreshBtn').addEventListener('click', function () {
+        var button = $('#refreshBtn');
+        button.disabled = true;
+        load(true).then(function () { button.disabled = false; });
+      });
+
+      $('#lockBtn').addEventListener('click', function () {
+        try { window.sessionStorage.removeItem(STORE_KEY); } catch (e) {}
+        state.key = '';
+        state.data = null;
+        revokeMedia();
+        $('#list').innerHTML = '';
+        notice('');
+        showLogin('');
+      });
+
+      $('#tabs').addEventListener('click', function (event) {
+        var tab = event.target instanceof Element ? event.target.closest('[data-tab]') : null;
+        if (tab) setTab(tab.getAttribute('data-tab'));
+      });
+
+      $('#list').addEventListener('click', function (event) {
+        var button = event.target instanceof Element ? event.target.closest('[data-action]') : null;
+        if (button) handleAction(button);
+      });
+
+      setInterval(function () {
+        if (state.key && !document.hidden) load(true);
+      }, 60000);
+    }
+
+    bind();
+    if (state.key) {
+      load(false);
+    } else {
+      showLogin('');
+    }
+  })();
+  </script>
+</body>
+</html>
